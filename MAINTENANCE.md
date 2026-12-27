@@ -4,9 +4,9 @@ Le [tableau de bord](README.md) contient exclusivement des statistiques et leurs
 
 ## Relevés
 
-[Supervision technique](SUPERVISION.md) · Le dépôt central conserve le nom historique Polaris-Stats-Bubu jusqu'au renommage administratif ; les deux noms sont acceptés par les workflows. Après renommage, les liens des badges des modules doivent être actualisés.
+[Supervision technique](SUPERVISION.md) · Le dépôt central est Github-Stats-Bubu ; tous les liens des badges des modules utilisent cette adresse.
 
-- [Statistiques Bubu](https://github.com/lbuisson/Polaris-Stats-Bubu/actions/workflows/stats.yml) : relevé complet chaque jour à 21 h 37 UTC (22 h 37 en hiver, 23 h 37 en été à Paris). Tous les jours vers les minutes 07 et 37, un contrôle des identifiants des publications déclenche un relevé si une publication apparaît, change ou disparaît. Retards GitHub possibles. Un événement `repository_dispatch` de type `publication-bubu` peut déclencher un relevé immédiat si un futur processus de publication dispose des droits appropriés.
+- [Statistiques Bubu](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml) : relevé complet chaque jour à 21 h 37 UTC (22 h 37 en hiver, 23 h 37 en été à Paris). Tous les jours vers les minutes 07 et 37, un contrôle des identifiants des publications déclenche un relevé si une publication apparaît, change ou disparaît. Retards GitHub possibles. Un événement `repository_dispatch` de type `publication-bubu` peut déclencher un relevé immédiat si un futur processus de publication dispose des droits appropriés.
 - Pour rechercher immédiatement une variation : **Actions → Statistiques Bubu → Run workflow → main → manuel**.
 - Le relevé contrôle le petit manifeste stable, son identifiant, sa version, sa compatibilité déclarée et le lien ZIP exact. Le ZIP n'est pas téléchargé. Il reste nécessaire de tester une nouvelle version dans Foundry. Les téléchargements de manifestes sont exclus des statistiques.
 - Les erreurs entraînent un échec du workflow et une alerte dans les Issues. Une disparition non confirmée est journalisée sans diminuer le cumul. Les alertes ne sont pas fermées automatiquement : traiter puis fermer l'issue. Consulter Actions également si le relevé reste ancien.
@@ -14,7 +14,7 @@ Le [tableau de bord](README.md) contient exclusivement des statistiques et leurs
 
 ## Nettoyer une ancienne publication
 
-Ne pas supprimer manuellement depuis Releases : utiliser le [workflow Nettoyage sécurisé Bubu](https://github.com/lbuisson/Polaris-Stats-Bubu/actions/workflows/nettoyage.yml).
+Ne pas supprimer manuellement depuis Releases : utiliser le [workflow Nettoyage sécurisé Bubu](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/nettoyage.yml).
 
 1. Ouvrir Actions → Nettoyage sécurisé Bubu → Run workflow sur **main**.
 2. Choisir la clé du module dans [modules.json](modules.json) (`calendaria`, `dices`, `station` actuellement), le nombre de versions stables à conserver (2 par défaut), le mode **simulation**. Laisser la version vide pour lister les candidates.

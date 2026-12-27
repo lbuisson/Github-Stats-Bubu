@@ -35,7 +35,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   nettoyage:
-    if: github.ref == 'refs/heads/main' && (github.repository == 'lbuisson/Github-Stats-Bubu' || github.repository == 'lbuisson/Polaris-Stats-Bubu')
+    if: github.ref == 'refs/heads/main' && github.repository == 'lbuisson/Github-Stats-Bubu'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
