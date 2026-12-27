@@ -15,7 +15,10 @@ HISTORY = Path("data/releves.jsonl")
 OWNER = "lbuisson"
 VERSION = re.compile(r"v?(\d+\.\d+\.\d+)")
 WEB = "https://github.com/" + OWNER + "/"
-CENTRE = OWNER + "/Github-Stats-Bubu"
+CENTRES = (OWNER + "/Polaris-Stats-Bubu", OWNER + "/Github-Stats-Bubu")
+CENTRE = os.getenv("GITHUB_REPOSITORY", CENTRES[0])
+if CENTRE not in CENTRES:
+    raise ValueError("Dépôt central inattendu")
 STATS = "https://github.com/" + CENTRE
 
 

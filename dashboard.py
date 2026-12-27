@@ -125,6 +125,25 @@ def render(rows):
         for d, v in mapping.items():
             lines.append(",".join([str(d), *(str(v[k]) for k in MODULES), str(sum(v.values()))]))
         save("data/" + name + ".csv", "\n".join(lines))
+    games = sorted({REGISTRY[k]["jeu"] for k in order})
+    game_rows = "\n".join(
+        f"| {g} | {sum(REGISTRY[k]['jeu'] == g for k in order)} | "
+        f"{sum(totals[k] for k in order if REGISTRY[k]['jeu'] == g)} | "
+        f"{sum(rolling[k] for k in order if REGISTRY[k]['jeu'] == g)} | "
+        f"{sum(latest['modules'][k]['stars'] for k in order if REGISTRY[k]['jeu'] == g)} |"
+        for g in games)
+    save("SUPERVISION.md", f"""# Supervision des développements de Bubu
+
+Dernier relevé statistique : {stamp} (Paris).
+
+| Module | Manifeste + ZIP (métadonnées) | Version vérifiée |
+|---|---|---|
+{chr(10).join(health_rows)}
+
+{alert}
+
+[Contrôles GitHub Actions]({STATS}/actions) · [Rapport de santé](data/sante.json) · [Historique des anomalies](data/anomalies.jsonl) · [Maintenance](MAINTENANCE.md)
+""")
     save("README.md", f"""# Github-Stats-Bubu
 
 **Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.0** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
@@ -141,17 +160,13 @@ Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mi
 
 **Début du suivi le {min(daily).strftime('%d/%m/%Y')}.** Les cumuls incluent les téléchargements déjà observés au premier relevé de chaque module ; les périodes ne comptent que les écarts constatés ensuite. Les publications supprimées avant le suivi sont exclues. Les modules couvrent plusieurs jeux au fur et à mesure des développements.
 
-**Total des ZIP suivis : {sum(totals.values())}** · **{len(order)} modules** · **{len(set(REGISTRY[k]["jeu"] for k in order))} jeu(x)**
+**Total des ZIP suivis : {sum(totals.values())}** · **{len(order)} modules** · **{len(games)} jeu{"" if len(games)==1 else "x"}**
 
-## Santé des modules
+## Statistiques par jeu
 
-| Module | Manifeste + ZIP (métadonnées) | Version vérifiée |
-|---|---|---|
-{chr(10).join(health_rows)}
-
-{alert}
-
-[Contrôles GitHub Actions]({STATS}/actions) · [Rapport de santé](data/sante.json) · [Historique des anomalies](data/anomalies.jsonl)
+| Jeu | Modules | ZIP cumulés | 30 jours | Étoiles |
+|---|---:|---:|---:|---:|
+{game_rows}
 
 ## Nouveaux téléchargements
 

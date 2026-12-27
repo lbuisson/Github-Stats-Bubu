@@ -1,6 +1,6 @@
 # Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.0** · Relevé du 27/12/2026 à 11 h 18 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.0** · Relevé du 27/12/2026 à 11 h 18 (Paris) · [État des relevés](https://github.com/lbuisson/Polaris-Stats-Bubu/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
@@ -16,19 +16,13 @@ Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mi
 
 **Début du suivi le 27/12/2026.** Les cumuls incluent les téléchargements déjà observés au premier relevé de chaque module ; les périodes ne comptent que les écarts constatés ensuite. Les publications supprimées avant le suivi sont exclues. Les modules couvrent plusieurs jeux au fur et à mesure des développements.
 
-**Total des ZIP suivis : 10** · **3 modules** · **1 jeu(x)**
+**Total des ZIP suivis : 10** · **3 modules** · **1 jeu**
 
-## Santé des modules
+## Statistiques par jeu
 
-| Module | Manifeste + ZIP (métadonnées) | Version vérifiée |
-|---|---|---|
-| Polaris-Dices-Bubu | Non vérifié | — |
-| Polaris-Station-Bubu | Non vérifié | — |
-| Polaris-Calendaria-Bubu | Non vérifié | — |
-
-Contrôle des manifestes en attente du premier relevé 1.1.0.
-
-[Contrôles GitHub Actions](https://github.com/lbuisson/Github-Stats-Bubu/actions) · [Rapport de santé](data/sante.json) · [Historique des anomalies](data/anomalies.jsonl)
+| Jeu | Modules | ZIP cumulés | 30 jours | Étoiles |
+|---|---:|---:|---:|---:|
+| Polaris | 3 | 10 | 0 | 0 |
 
 ## Nouveaux téléchargements
 

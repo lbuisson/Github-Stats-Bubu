@@ -4,7 +4,7 @@ import os
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
-from stats import MODULES, VERSION, collect, require, read_history, run
+from stats import MODULES, CENTRES, VERSION, collect, require, read_history, run
 from supervision import validate_manifest, RETIREMENTS, write_jsonl
 
 PLAN = Path("plan-nettoyage.json")
@@ -75,7 +75,7 @@ def make_plan():
 
 def execute():
     require(os.getenv("GITHUB_REF") == "refs/heads/main", "Branche interdite")
-    require(os.getenv("GITHUB_REPOSITORY") == "lbuisson/Github-Stats-Bubu", "Dépôt interdit")
+    require(os.getenv("GITHUB_REPOSITORY") in CENTRES, "Dépôt interdit")
     require(os.getenv("CLEAN_MODE") == "supprimer", "Simulation : suppression interdite")
     require(os.getenv("GH_TOKEN"), "Configurer le secret POLARIS_CLEANUP_TOKEN")
     p = json.loads(PLAN.read_text())

@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collecter:
-    if: github.ref == 'refs/heads/main' && github.repository == 'lbuisson/Github-Stats-Bubu'
+    if: github.ref == 'refs/heads/main' && (github.repository == 'lbuisson/Github-Stats-Bubu' || github.repository == 'lbuisson/Polaris-Stats-Bubu')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
