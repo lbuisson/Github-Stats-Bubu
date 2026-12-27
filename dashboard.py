@@ -96,7 +96,7 @@ def render(rows):
         health_rows.append(f"| {MODULES[k][0]} | {status} | {h.get('version', '—')} |")
     warns = (health or {}).get("anomalies", [])
     alert = ("⚠️ Disparition non confirmée lors du dernier relevé. Cumul conservé ; consulter [les anomalies](data/anomalies.jsonl)." if warns else
-             "Aucune disparition non confirmée lors du dernier contrôle." if health and health.get("at") else "Contrôle des manifestes en attente du premier relevé 1.1.0.")
+             "Aucune disparition non confirmée lors du dernier contrôle." if health and health.get("at") else "Contrôle des manifestes en attente d’un premier relevé.")
     star_days = {}
     for row in rows:
         day = datetime.fromisoformat(row["at"]).astimezone(PARIS).date()
@@ -146,7 +146,7 @@ Dernier relevé statistique : {stamp} (Paris).
 """)
     save("README.md", f"""# Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.0** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.1** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 

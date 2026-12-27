@@ -1,14 +1,15 @@
 from copy import deepcopy
-from unittest import TestCase
 from datetime import datetime, timezone, timedelta
 from xml.etree import ElementTree
-from stats import analyse, read_history, collect, MODULES, WEB
+from stats import analyse, collect, MODULES, WEB
 from dashboard import chart, badge
+from test_fixtures import FixtureTestCase, synthetic_row
 
 
-class Tests(TestCase):
+class Tests(FixtureTestCase):
     def setUp(self):
-        self.start = read_history()[0]
+        super().setUp()
+        self.start = synthetic_row()
         self.base = datetime.fromisoformat(self.start['at'])
         self.second = deepcopy(self.start)
         self.second['at'] = (self.base + timedelta(minutes=1)).isoformat()

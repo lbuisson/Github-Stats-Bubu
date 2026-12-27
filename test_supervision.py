@@ -1,19 +1,17 @@
 import os
-import json
 from copy import deepcopy
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest import TestCase
+from datetime import datetime, timedelta
 from unittest.mock import patch, Mock
-from stats import MODULES, REGISTRY, read_history, analyse, WEB
-from supervision import validate_manifest, disappearances, fingerprint, check
+from stats import MODULES, REGISTRY, analyse, WEB
+from supervision import validate_manifest, disappearances, fingerprint
 from nettoyage_workflow import candidates, plan, authorize, execute
+from test_fixtures import FixtureTestCase, release, synthetic_row
 
 
-class SupervisionTests(TestCase):
+class SupervisionTests(FixtureTestCase):
     def setUp(self):
-        self.row = deepcopy(read_history()[-1])
+        super().setUp()
+        self.row = synthetic_row()
         self.key = "dices"
         self.snap = self.row["modules"][self.key]
         self.current = self.snap["live"][0]
@@ -25,8 +23,7 @@ class SupervisionTests(TestCase):
             "download": WEB + self.repo + "/releases/download/" + self.current["tag"] + "/" + self.current["zip"],
             "compatibility": {"minimum": "14"},
         }
-        self.snap["live"].append(dict(self.current, tag="v1.0.0", release=11, asset=12,
-                                      zip="Polaris-Dices-Bubu-1.0.0.zip", count=17))
+        self.snap["live"].append(release(self.key, "v1.0.0", 11, 12, 17))
         self.now = datetime.fromisoformat(self.row["at"]) + timedelta(seconds=2)
 
     def test_manifest(self):
@@ -75,6 +72,42 @@ class SupervisionTests(TestCase):
         keep, eligible = candidates(self.snap, 1)
         self.assertEqual(keep[0]["tag"], self.snap["latest"])
         self.assertEqual(eligible[0]["tag"], "v1.0.0")
+
+    def test_retention_une_seule_version(self):
+        self.snap["live"].pop()
+        for retain in (1, 2, 3):
+            with self.subTest(retain=retain):
+                keep, eligible = candidates(self.snap, retain)
+                self.assertEqual([z["tag"] for z in keep], [self.snap["latest"]])
+                self.assertEqual(eligible, [])
+
+    def test_retention_plusieurs_versions(self):
+        # Une publication supplémentaire ne change pas les règles de rétention.
+        # Versions volontairement désordonnées et à deux chiffres.
+        self.snap["latest"] = "v1.10.0"
+        self.snap["live"].extend([
+            release(self.key, "v1.10.0", 301, 401, 2),
+            release(self.key, "v1.2.0", 302, 402, 3),
+        ])
+        ordered = ["v1.10.0", "v1.2.0", "v1.1.0", "v1.0.0"]
+        for retain in (1, 2, 3):
+            with self.subTest(retain=retain):
+                keep, eligible = candidates(self.snap, retain)
+                self.assertEqual([z["tag"] for z in keep], ordered[:retain])
+                self.assertEqual([z["tag"] for z in eligible], ordered[retain:])
+                for tag in ordered[:retain]:
+                    with self.assertRaises(ValueError):
+                        plan(self.key, tag, retain, self.row)
+                for tag in ordered[retain:]:
+                    self.assertEqual(plan(self.key, tag, retain, self.row)["tag"], tag)
+
+    def test_publication_apres_checkpoint_refusee(self):
+        p = deepcopy(plan(self.key, "v1.0.0", 1, self.row))
+        self.snap["latest"] = "v1.2.0"
+        self.snap["live"].append(release(self.key, "v1.2.0", 303, 403, 0))
+        with self.assertRaisesRegex(ValueError, "Latest a changé"):
+            authorize(p, "SUPPRIMER " + self.repo + " v1.0.0",
+                      self.snap, self.now, lambda _: self.manifest)
 
     def test_protection_latest(self):
         with self.assertRaises(ValueError):
@@ -126,7 +159,7 @@ class SupervisionTests(TestCase):
             delete.assert_not_called()
 
     def test_nouveau_jeu_pas_de_fausse_croissance(self):
-        first = deepcopy(read_history()[0])
+        first = synthetic_row()
         second = deepcopy(first)
         second["at"] = (datetime.fromisoformat(first["at"]) + timedelta(days=1)).isoformat()
         second["modules"]["futur"] = {"latest": "v1.0.0", "stars": 2, "live": [

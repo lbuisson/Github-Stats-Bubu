@@ -1,8 +1,10 @@
-# Maintenance de Github-Stats-Bubu — v1.1.0
+# Maintenance de Github-Stats-Bubu — v1.1.1
 
 Le [tableau de bord](README.md) contient exclusivement des statistiques et leurs sources. Ce dépôt n'est pas un module Foundry. Il ne distribue aucun module et ne touche pas aux fichiers de jeu. Aucun suivi des joueurs, aucune télémétrie.
 
 ## Relevés
+
+Les tests automatisés emploient des données et un registre fictifs, indépendants du journal public. Les vérifications de rétention couvrent différentes quantités de versions ; une nouvelle publication ne doit pas faire échouer ces tests.
 
 [Supervision technique](SUPERVISION.md) · Le dépôt central est Github-Stats-Bubu ; tous les liens des badges des modules utilisent cette adresse.
 
