@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-27T15:18:43.068379+00:00",
+  "at": "2026-12-27T18:06:38.977416+00:00",
   "modules": {
     "calendaria": {
       "etat": "OK",
-      "version": "v2.3.0",
-      "asset": 952826178,
+      "version": "v2.3.1",
+      "asset": 953321261,
       "manifest": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v2.3.0/polaris-calendaria-2.3.0.zip",
+      "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v2.3.1/polaris-calendaria-2.3.1.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14"
@@ -14,10 +14,10 @@
     },
     "dices": {
       "etat": "OK",
-      "version": "v1.2.0",
-      "asset": 952905492,
+      "version": "v1.2.1",
+      "asset": 953646272,
       "manifest": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/download/v1.2.0/Polaris-Dices-Bubu-1.2.0.zip",
+      "download": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/download/v1.2.1/Polaris-Dices-Bubu-1.2.1.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14.371",

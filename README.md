@@ -1,6 +1,6 @@
 # Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.1** · Relevé du 27/12/2026 à 16 h 18 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.1** · Relevé du 27/12/2026 à 19 h 06 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
@@ -8,30 +8,30 @@
 
 | Jeu | Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles |
 |---|---|---|---:|---:|---:|---:|
-| Polaris | [Polaris-Calendaria-Bubu](https://github.com/lbuisson/Polaris-Calendaria-Bubu) | v2.3.0 | **9** | 3 | 8 | 0 |
-| Polaris | [Polaris-Dices-Bubu](https://github.com/lbuisson/Polaris-Dices-Bubu) | v1.2.0 | **5** | 0 | 0 | 0 |
+| Polaris | [Polaris-Calendaria-Bubu](https://github.com/lbuisson/Polaris-Calendaria-Bubu) | v2.3.1 | **14** | 3 | 13 | 0 |
+| Polaris | [Polaris-Dices-Bubu](https://github.com/lbuisson/Polaris-Dices-Bubu) | v1.2.1 | **7** | 0 | 2 | 0 |
 | Polaris | [Polaris-Station-Bubu](https://github.com/lbuisson/Polaris-Station-Bubu) | v1.1.0 | **4** | 4 | 0 | 0 |
 
 Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mises à jour et les essais. Une même personne peut télécharger plusieurs fois. Aucun suivi des joueurs dans Foundry.
 
 **Début du suivi le 27/12/2026.** Les cumuls incluent les téléchargements déjà observés au premier relevé de chaque module ; les périodes ne comptent que les écarts constatés ensuite. Les publications supprimées avant le suivi sont exclues. Les modules couvrent plusieurs jeux au fur et à mesure des développements.
 
-**Total des ZIP suivis : 18** · **3 modules** · **1 jeu**
+**Total des ZIP suivis : 25** · **3 modules** · **1 jeu**
 
 ## Statistiques par jeu
 
 | Jeu | Modules | ZIP cumulés | 30 jours | Étoiles |
 |---|---:|---:|---:|---:|
-| Polaris | 3 | 18 | 8 | 0 |
+| Polaris | 3 | 25 | 15 | 0 |
 
 ## Nouveaux téléchargements
 
 | Module | 7 jours | 30 jours | 90 jours | 365 jours |
 |---|---:|---:|---:|---:|
-| Polaris-Calendaria-Bubu | 8 | 8 | 8 | 8 |
-| Polaris-Dices-Bubu | 0 | 0 | 0 | 0 |
+| Polaris-Calendaria-Bubu | 13 | 13 | 13 | 13 |
+| Polaris-Dices-Bubu | 2 | 2 | 2 | 2 |
 | Polaris-Station-Bubu | 0 | 0 | 0 | 0 |
-| **Total** | 8 | 8 | 8 | 8 |
+| **Total** | 15 | 15 | 15 | 15 |
 
 Les fenêtres se terminent au dernier relevé et couvrent seulement l’historique disponible.
 
@@ -39,13 +39,13 @@ Les fenêtres se terminent au dernier relevé et couvrent seulement l’historiq
 
 | Période | Polaris-Calendaria-Bubu | Polaris-Dices-Bubu | Polaris-Station-Bubu | Total |
 |---|---:|---:|---:|---:|
-| 2026-12-27 | 8 | 0 | 0 | **8** |
+| 2026-12-27 | 13 | 2 | 0 | **15** |
 
 ### Par mois
 
 | Période | Polaris-Calendaria-Bubu | Polaris-Dices-Bubu | Polaris-Station-Bubu | Total |
 |---|---:|---:|---:|---:|
-| 2026-12 | 8 | 0 | 0 | **8** |
+| 2026-12 | 13 | 2 | 0 | **15** |
 
 Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours comprennent la journée en cours et les 29 précédentes, dans la limite de l’historique disponible.
 
@@ -73,12 +73,14 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 
 | Module | Version | ZIP cumulés | Publication |
 |---|---|---:|---|
+| Polaris-Calendaria-Bubu | v2.3.1 | 3 | Actuelle |
 | Polaris-Calendaria-Bubu | v2.1.0 | 2 | Disponible |
 | Polaris-Calendaria-Bubu | v2.2.0 | 2 | Disponible |
-| Polaris-Calendaria-Bubu | v2.3.0 | 3 | Actuelle |
+| Polaris-Calendaria-Bubu | v2.3.0 | 5 | Disponible |
 | Polaris-Calendaria-Bubu | v2.0.1 | 2 | Disponible |
-| Polaris-Dices-Bubu | v1.2.0 | 0 | Actuelle |
-| Polaris-Dices-Bubu | v1.1.0 | 5 | Disponible |
+| Polaris-Dices-Bubu | v1.2.1 | 0 | Actuelle |
+| Polaris-Dices-Bubu | v1.2.0 | 1 | Disponible |
+| Polaris-Dices-Bubu | v1.1.0 | 6 | Disponible |
 | Polaris-Station-Bubu | v1.1.0 | 4 | Actuelle |
 
 ---
