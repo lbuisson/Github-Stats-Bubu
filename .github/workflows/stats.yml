@@ -1,7 +1,9 @@
-name: Statistiques Polaris
+name: Statistiques Bubu
 on:
   schedule:
     - cron: '37 21 * * *'
+    - cron: '7 * * * *'
+    - cron: '37 0-20,22-23 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -9,43 +11,42 @@ on:
         required: true
         type: choice
         default: manuel
-        options:
-          - manuel
-          - avant-nettoyage
+        options: [manuel, avant-nettoyage]
+  repository_dispatch:
+    types: [publication-bubu]
   push:
     branches: [main]
-    paths: ['.github/workflows/stats.yml', '*.py']
-
+    paths: ['.github/workflows/stats.yml', '*.py', modules.json]
 permissions:
   contents: write
+  issues: write
 concurrency:
-  group: releves-polaris
+  group: releves-bubu
   cancel-in-progress: false
-
 jobs:
   collecter:
-    if: github.ref == 'refs/heads/main' && github.repository == 'lbuisson/Polaris-Stats-Bubu'
+    if: github.ref == 'refs/heads/main' && github.repository == 'lbuisson/Github-Stats-Bubu'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
       - name: Tester les compteurs
         run: python3 -B -m unittest -v
-      - name: Relever les ZIP et contrôler les données
+      - name: Relever les ZIP et contrôler les manifestes
+        id: collect
         env:
           GH_TOKEN: ${{ github.token }}
-          MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'quotidien') || 'manuel' }}
-        run: python3 -B stats.py
-      - name: Enregistrer et relire le relevé distant
+          MODE: ${{ inputs.mode || (github.event_name == 'schedule' && (github.event.schedule == '37 21 * * *' && 'quotidien' || 'poll')) || (github.event_name == 'repository_dispatch' && 'publication') || 'manuel' }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- README.md data badges visuels sauvegardes
-          git commit -m "Relevé des ZIP Polaris · $(date -u +%FT%TZ)"
-          git push origin HEAD:main
-          git fetch origin main
-          git diff --exit-code HEAD FETCH_HEAD -- data sauvegardes badges README.md visuels
-          echo "[Commit vérifié](https://github.com/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD))" >> "$GITHUB_STEP_SUMMARY"
+          python3 -B stats.py
+          if ! git diff --quiet -- data/anomalies.jsonl; then echo 'warning=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Enregistrer et relire le relevé distant
+        run: bash scripts/commit-releve.sh 'Relevé des ZIP Bubu'
+      - name: Alerter en cas d'échec ou de disparition non confirmée
+        if: failure() || steps.collect.outputs.warning == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/alerte.sh

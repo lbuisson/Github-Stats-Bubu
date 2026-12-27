@@ -1,38 +1,54 @@
-# Maintenir les statistiques Polaris
+# Maintenance de Github-Stats-Bubu — v1.1.0
 
-[Tableau de bord](README.md) · [Lancer un relevé](https://github.com/lbuisson/Polaris-Stats-Bubu/actions/workflows/stats.yml) · [Archives](sauvegardes)
+Le [tableau de bord](README.md) contient exclusivement des statistiques et leurs sources. Ce dépôt n'est pas un module Foundry. Il ne distribue aucun module et ne touche pas aux fichiers de jeu. Aucun suivi des joueurs, aucune télémétrie.
 
-## Avant de retirer une ancienne version
+## Relevés
 
-Utiliser la procédure ci-dessous pour chaque nettoyage de Calendaria, Dices ou Station. Une suppression directe dans GitHub contourne ces contrôles. Aucun traitement automatique ne supprime de publication à heure fixe.
+- [Statistiques Bubu](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml) : relevé complet chaque jour à 21 h 37 UTC (22 h 37 en hiver, 23 h 37 en été à Paris). Tous les jours vers les minutes 07 et 37, un contrôle des identifiants des publications déclenche un relevé si une publication apparaît, change ou disparaît. Retards GitHub possibles. Un événement `repository_dispatch` de type `publication-bubu` peut déclencher un relevé immédiat si un futur processus de publication dispose des droits appropriés.
+- Pour rechercher immédiatement une variation : **Actions → Statistiques Bubu → Run workflow → main → manuel**.
+- Le relevé contrôle le petit manifeste stable, son identifiant, sa version, sa compatibilité déclarée et le lien ZIP exact. Le ZIP n'est pas téléchargé. Il reste nécessaire de tester une nouvelle version dans Foundry. Les téléchargements de manifestes sont exclus des statistiques.
+- Les erreurs entraînent un échec du workflow et une alerte dans les Issues. Une disparition non confirmée est journalisée sans diminuer le cumul. Les alertes ne sont pas fermées automatiquement : traiter puis fermer l'issue. Consulter Actions également si le relevé reste ancien.
+- Les badges SVG peuvent être mis en cache. Ne pas remplacer le journal `data/releves.jsonl`.
 
-### Depuis GitHub
+## Nettoyer une ancienne publication
 
-1. Ouvrir **Actions → Statistiques Polaris → Run workflow** sur la branche **main** de ce dépôt.
-2. Choisir **avant-nettoyage** et cliquer sur **Run workflow**. Le relevé inclut les trois modules.
-3. Attendre la coche verte. Dans le résumé, suivre le lien vers la sauvegarde et vérifier le dépôt, la version, le ZIP, son identifiant et son compteur. Vérifier également le commit et la dernière ligne de [releves.jsonl](data/releves.jsonl).
-4. Comparer les compteurs avec les fichiers de la publication à retirer. Si un chiffre a changé, si un fichier manque ou si le traitement échoue, recommencer avant de poursuivre.
-5. Conserver la publication **Latest**, son étiquette, son manifeste et son ZIP. Vérifier que le manifeste stable pointe vers ce ZIP. Retirer seulement les anciennes publications prévues. Après retrait, relancer un relevé **manuel** et contrôler le cumul.
+Ne pas supprimer manuellement depuis Releases : utiliser le [workflow Nettoyage sécurisé Bubu](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/nettoyage.yml).
 
-### Depuis le terminal avec vérification automatique
+1. Ouvrir Actions → Nettoyage sécurisé Bubu → Run workflow sur **main**.
+2. Choisir la clé du module dans [modules.json](modules.json) (`calendaria`, `dices`, `station` actuellement), le nombre de versions stables à conserver (2 par défaut), le mode **simulation**. Laisser la version vide pour lister les candidates.
+3. Attendre la réussite. Le résumé affiche le plan, les versions protégées, les candidates et les compteurs ; l'artefact du plan reste disponible 90 jours. Le checkpoint est déjà enregistré sur main.
+4. Si nécessaire, relancer en mode **supprimer** avec la version exacte, par exemple `v1.0.0`, et la confirmation exacte donnée par le plan, par exemple `SUPPRIMER Polaris-Dices-Bubu v1.0.0`. L'exemple ne constitue pas une version actuellement supprimable. Une seule publication par exécution.
+5. Le traitement refait le checkpoint et refuse si la version est protégée, le compteur de la cible a évolué, le manifeste est incohérent, la sauvegarde date de plus de dix minutes ou la confirmation n'est pas exacte. Après tentative, le relevé contrôle le cumul. Le tag Git est conservé. Aucune suppression automatique planifiée.
+6. Si un traitement échoue, consulter le résumé ; vérifier l'état des publications et relancer un relevé manuel avant toute autre intervention. Ne jamais supprimer Latest.
 
-Dans une copie à jour du dépôt de statistiques, utiliser Python 3.11 ou supérieur et [GitHub CLI](https://cli.github.com/) connecté au compte autorisé. Choisir **calendaria**, **dices** ou **station** et une étiquette encore publiée.
+### Autorisation facultative pour le retrait réel
 
-```bash
-python3 nettoyage.py calendaria v1.0.0
+La simulation et le relevé n'ont besoin d'aucun secret supplémentaire. Pour le retrait réel, créer personnellement un jeton GitHub **fine-grained**, avec uniquement les dépôts de modules sélectionnés et **Contents: Read and write**. Définir une expiration courte adaptée à la maintenance. Dans le dépôt **Github-Stats-Bubu** → Settings → Secrets and variables → Actions → New repository secret, enregistrer le jeton sous `POLARIS_CLEANUP_TOKEN`. Ne pas le coller dans le chat, le code ou les journaux. Révoquer le jeton s'il n'est plus requis. Sans ce secret, le retrait réel échoue sans suppression. Restreindre les droits d'écriture du dépôt central aux personnes de confiance. Ajouter un nouveau dépôt au périmètre du jeton uniquement si nécessaire.
+Le jeton est utilisé uniquement pour le DELETE de la publication choisie ; les autres opérations restent des lectures ou des écritures sur le dépôt de statistiques.
+
+### Si du nettoyage manuel est indispensable
+
+Choisir **Statistiques Bubu → Run workflow → avant-nettoyage**, attendre la réussite et comparer la dernière ligne du journal et le checkpoint avec le compteur de la version à retirer. Préserver Latest, le tag, le manifeste et son ZIP. Relancer ensuite un relevé manuel. Une disparition manuelle déclenche une alerte à examiner ; elle ne détruit pas les cumuls connus. Des téléchargements survenus entre le dernier contrôle et le retrait peuvent échapper au relevé. Les sauvegardes statistiques ne sauvegardent pas le binaire ZIP d'une ancienne version : garder le ZIP hors GitHub si un retour arrière est requis.
+
+## Ajouter un développement pour un autre jeu
+
+Après publication de la première version stable (ZIP officiel et manifeste stable), ajouter une entrée au registre [modules.json](modules.json). Exemple fictif :
+
+```json
+"exemple": {
+  "nom": "Mon-Module-Bubu",
+  "jeu": "Autre jeu",
+  "depot": "Mon-Module-Bubu",
+  "prefixe_zip": "Mon-Module-Bubu",
+  "id_foundry": "mon-module-bubu",
+  "couleur": "#b2a1ff"
+}
 ```
 
-L’exemple illustre la syntaxe. Remplacer la version par celle à contrôler. La commande lance une sauvegarde, attend la fin du traitement, relit la copie et le journal depuis le même commit, puis vérifie la version et le compteur. Elle s’arrête sans supprimer la publication par défaut.
+Les dépôts sont publics et appartiennent à lbuisson. Versions stables sous forme vX.Y.Z (ou X.Y.Z), ZIP `prefixe_zip-X.Y.Z.zip`, manifeste `module.json` dont le lien stable est `/releases/latest/download/module.json`. Le premier relevé d'un nouveau module établit **son propre point de départ**, sans faux téléchargement dans les périodes. Ne pas supprimer ni renommer une clé déjà suivie. Un module sans publication stable n'est pas encore intégré au registre. Adapter le collecteur avant d'intégrer un autre format de publication ou un projet non Foundry.
 
-Pour retirer effectivement une ancienne publication, ajouter `--supprimer` puis confirmer son étiquette. Cette opération refait la sauvegarde et vérifie aussi le manifeste actif. La commande conserve l’étiquette Git. Ne la retirer séparément que si elle est devenue inutile. Les téléchargements qui surviennent entre le dernier contrôle et le retrait peuvent échapper au relevé.
+Le README, les exports CSV, les graphiques et les badges sont générés automatiquement. Pour modifier ce README statistique, éditer `dashboard.py`, pas le fichier généré. Les liens directs d'installation n'y sont pas affichés. Pour intégrer les badges dans un README de module, utiliser `https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/CLE-total.svg`, `CLE-version.svg` et `CLE-30j.svg`, avec un lien vers le tableau de bord.
 
-## Règles de calcul
+## Sauvegarde et restauration
 
-- Le traitement quotidien est programmé à **21 h 37 UTC**. L’affichage suit l’heure de Paris. Vérifier les exécutions dans Actions si le relevé reste ancien.
-- Seuls les ZIP officiels des publications stables publiques des trois dépôts sont admis. La lecture des métadonnées n’entraîne aucun téléchargement des ZIP.
-- Chaque identifiant de ZIP est compté une seule fois au dernier niveau connu. Un remplacement sous un nouvel identifiant s’ajoute au précédent. Une baisse du compteur, un nouveau format de nom ou une publication incomplète bloque le relevé pour examen.
-- Les relevés du même jour sont regroupés. Les CSV des jours et des mois mesurent les écarts depuis le premier relevé. Les journées absentes ne sont pas estimées.
-- Les fichiers du tableau et les neuf badges SVG sont régénérés par [dashboard.py](dashboard.py). Modifier ce script pour changer leur présentation. Les README des modules affichent les badges de la branche principale. Un cache d’images peut en retarder l’actualisation.
-- Les données sont conservées dans Git. Ne pas réinitialiser le journal. Le traitement ne reçoit aucun identifiant de joueur ou de serveur Foundry.
-
-[API des fichiers de publication](https://docs.github.com/en/rest/releases/assets) · [Planification GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+Le journal est append-only et les checkpoints avant nettoyage sont versionnés. Les fichiers d'une copie externe mensuelle doivent contenir au minimum le journal, les CSV, le registre et les rapports. Vérifier les SHA du journal, la date de chaque copie et le dernier cumul. Ne jamais restaurer une copie ancienne par écrasement du journal : comparer et réconcilier les dernières lignes. Les anciennes archives ne contiennent pas les ZIP des modules.
