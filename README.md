@@ -6,11 +6,11 @@
 
 ## Classement des modules
 
-| Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles | Installation |
-|---|---|---:|---:|---:|---:|---|
-| [Dices](https://github.com/lbuisson/Polaris-Dices-Bubu) | [v1.1.0](https://github.com/lbuisson/Polaris-Dices-Bubu/releases/latest) | **5** | 5 | 0 | 0 | [ZIP](https://github.com/lbuisson/Polaris-Dices-Bubu/releases/download/v1.1.0/Polaris-Dices-Bubu-1.1.0.zip) · [Manifeste](https://github.com/lbuisson/Polaris-Dices-Bubu/releases/latest/download/module.json) |
-| [Station abyssale](https://github.com/lbuisson/Polaris-Station-Bubu) | [v1.1.0](https://github.com/lbuisson/Polaris-Station-Bubu/releases/latest) | **4** | 4 | 0 | 0 | [ZIP](https://github.com/lbuisson/Polaris-Station-Bubu/releases/download/v1.1.0/Polaris-Station-Abyssale-Bubu-1.1.0.zip) · [Manifeste](https://github.com/lbuisson/Polaris-Station-Bubu/releases/latest/download/module.json) |
-| [Calendaria](https://github.com/lbuisson/Polaris-Calendaria-Bubu) | [v2.0.1](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest) | **1** | 1 | 0 | 0 | [ZIP](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v2.0.1/polaris-calendaria-2.0.1.zip) · [Manifeste](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) |
+| Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles |
+|---|---|---:|---:|---:|---|
+| [Dices](https://github.com/lbuisson/Polaris-Dices-Bubu) | [v1.1.0](https://github.com/lbuisson/Polaris-Dices-Bubu/releases/latest) | **5** | 5 | 0 | 0 |
+| [Station abyssale](https://github.com/lbuisson/Polaris-Station-Bubu) | [v1.1.0](https://github.com/lbuisson/Polaris-Station-Bubu/releases/latest) | **4** | 4 | 0 | 0 |
+| [Calendaria](https://github.com/lbuisson/Polaris-Calendaria-Bubu) | [v2.0.1](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest) | **1** | 1 | 0 | 0 |
 
 Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mises à jour et les essais. Une même personne peut télécharger plusieurs fois. Aucun suivi des joueurs dans Foundry.
 
