@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-27T14:08:00.005285+00:00",
+  "reason": "avant-nettoyage",
+  "run": "52120315518",
+  "modules": {
+    "calendaria": {
+      "latest": "v2.0.1",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v2.0.1",
+          "release": 498834965,
+          "asset": 948504339,
+          "zip": "polaris-calendaria-2.0.1.zip",
+          "count": 1
+        }
+      ]
+    },
+    "dices": {
+      "latest": "v1.1.0",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v1.1.0",
+          "release": 498763665,
+          "asset": 948155079,
+          "zip": "Polaris-Dices-Bubu-1.1.0.zip",
+          "count": 5
+        }
+      ]
+    },
+    "station": {
+      "latest": "v1.1.0",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v1.1.0",
+          "release": 498736583,
+          "asset": 948019939,
+          "zip": "Polaris-Station-Abyssale-Bubu-1.1.0.zip",
+          "count": 4
+        }
+      ]
+    }
+  }
+}
