@@ -1,1 +1,41 @@
-{"at":null,"modules":{},"anomalies":[]}
+{
+  "at": "2026-12-27T11:17:29.167526+00:00",
+  "modules": {
+    "calendaria": {
+      "etat": "OK",
+      "version": "v2.0.1",
+      "asset": 948504339,
+      "manifest": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json",
+      "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v2.0.1/polaris-calendaria-2.0.1.zip",
+      "compatibility": {
+        "minimum": "14",
+        "verified": "14"
+      }
+    },
+    "dices": {
+      "etat": "OK",
+      "version": "v1.1.0",
+      "asset": 948155079,
+      "manifest": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/latest/download/module.json",
+      "download": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/download/v1.1.0/Polaris-Dices-Bubu-1.1.0.zip",
+      "compatibility": {
+        "minimum": "14",
+        "verified": "14.371",
+        "maximum": "14"
+      }
+    },
+    "station": {
+      "etat": "OK",
+      "version": "v1.1.0",
+      "asset": 948019939,
+      "manifest": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/latest/download/module.json",
+      "download": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/download/v1.1.0/Polaris-Station-Abyssale-Bubu-1.1.0.zip",
+      "compatibility": {
+        "minimum": "14",
+        "verified": "14.371",
+        "maximum": "14"
+      }
+    }
+  },
+  "anomalies": []
+}
