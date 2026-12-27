@@ -82,7 +82,7 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 | Polaris-Dices-Bubu | v1.2.2 | 1 | Actuelle |
 | Polaris-Dices-Bubu | v1.2.1 | 2 | Disponible |
 | Polaris-Dices-Bubu | v1.2.0 | 1 | Disponible |
-| Polaris-Dices-Bubu | v1.1.0 | 6 | Disponible |
+| Polaris-Dices-Bubu | v1.1.0 | 6 | Archivée |
 | Polaris-Station-Bubu | v1.1.0 | 5 | Actuelle |
 
 ---
