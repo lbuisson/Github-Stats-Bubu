@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-27T20:05:42.303273+00:00",
+  "reason": "avant-nettoyage",
+  "run": "52164197075",
+  "modules": {
+    "calendaria": {
+      "latest": "v3.0.0",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v3.0.0",
+          "release": 499904011,
+          "asset": 953925704,
+          "zip": "polaris-calendaria-3.0.0.zip",
+          "count": 2
+        },
+        {
+          "tag": "v2.3.1",
+          "release": 499776372,
+          "asset": 953321261,
+          "zip": "polaris-calendaria-2.3.1.zip",
+          "count": 4
+        },
+        {
+          "tag": "v2.3.0",
+          "release": 499669952,
+          "asset": 952826178,
+          "zip": "polaris-calendaria-2.3.0.zip",
+          "count": 5
+        },
+        {
+          "tag": "v2.2.0",
+          "release": 499664855,
+          "asset": 952802971,
+          "zip": "polaris-calendaria-2.2.0.zip",
+          "count": 2
+        },
+        {
+          "tag": "v2.1.0",
+          "release": 499661211,
+          "asset": 952786053,
+          "zip": "polaris-calendaria-2.1.0.zip",
+          "count": 2
+        },
+        {
+          "tag": "v2.0.1",
+          "release": 498834965,
+          "asset": 948504339,
+          "zip": "polaris-calendaria-2.0.1.zip",
+          "count": 3
+        }
+      ]
+    },
+    "dices": {
+      "latest": "v1.2.2",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v1.2.2",
+          "release": 499893511,
+          "asset": 953876586,
+          "zip": "Polaris-Dices-Bubu-1.2.2.zip",
+          "count": 1
+        },
+        {
+          "tag": "v1.2.1",
+          "release": 499844956,
+          "asset": 953646272,
+          "zip": "Polaris-Dices-Bubu-1.2.1.zip",
+          "count": 2
+        },
+        {
+          "tag": "v1.2.0",
+          "release": 499687547,
+          "asset": 952905492,
+          "zip": "Polaris-Dices-Bubu-1.2.0.zip",
+          "count": 1
+        },
+        {
+          "tag": "v1.1.0",
+          "release": 498763665,
+          "asset": 948155079,
+          "zip": "Polaris-Dices-Bubu-1.1.0.zip",
+          "count": 6
+        }
+      ]
+    },
+    "station": {
+      "latest": "v1.1.0",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v1.1.0",
+          "release": 498736583,
+          "asset": 948019939,
+          "zip": "Polaris-Station-Abyssale-Bubu-1.1.0.zip",
+          "count": 5
+        }
+      ]
+    }
+  }
+}
