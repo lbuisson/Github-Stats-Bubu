@@ -1,6 +1,6 @@
 # Polaris-Stats-Bubu
 
-**Modules Polaris pour Foundry VTT** · Relevé du 27/12/2026 à 11 h 14 (Paris) · [État des relevés](https://github.com/lbuisson/Polaris-Stats-Bubu/actions/workflows/stats.yml)
+**Modules Polaris pour Foundry VTT** · Relevé du 27/12/2026 à 11 h 16 (Paris) · [État des relevés](https://github.com/lbuisson/Polaris-Stats-Bubu/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
