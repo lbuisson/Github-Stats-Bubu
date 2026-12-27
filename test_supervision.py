@@ -153,7 +153,8 @@ class SupervisionTests(FixtureTestCase):
     def test_secret_absent_ne_supprime_pas(self):
         with patch.dict(os.environ, {"GITHUB_REF": "refs/heads/main",
                                      "GITHUB_REPOSITORY": "lbuisson/Github-Stats-Bubu",
-                                     "CLEAN_MODE": "supprimer", "GH_TOKEN": ""}), patch("nettoyage_workflow.subprocess.run") as delete:
+                                     "CLEAN_MODE": "supprimer", "GH_TOKEN": "lecture-test",
+                                     "CLEANUP_TOKEN": ""}), patch("nettoyage_workflow.subprocess.run") as delete:
             with self.assertRaises(ValueError):
                 execute()
             delete.assert_not_called()

@@ -1,5 +1,12 @@
 # Historique
 
+## 1.1.2 — Vérification après nettoyage
+
+- Répéter uniquement les lectures lorsque GitHub affiche encore la publication retirée, avec six contrôles au maximum.
+- Vérifier les versions conservées, les identifiants des ZIP, les compteurs et le manifeste. Bloquer les relances destructives et les retraits déjà enregistrés.
+- Utiliser le jeton intégré de GitHub Actions pour les lectures de l’API et réserver le secret de nettoyage à l’unique commande de suppression.
+- Conserver les alertes en cas d’écart persistant. Ajouter des tests sans suppression réelle.
+
 ## 1.1.1 — Correctif des tests automatisés
 
 - Tests des compteurs et de la supervision isolés du journal réel et du registre courant grâce à des jeux de données fictifs et fixes.

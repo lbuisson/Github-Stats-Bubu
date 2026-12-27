@@ -72,7 +72,8 @@ jobs:
         id: suppression
         if: inputs.mode == 'supprimer'
         env:
-          GH_TOKEN: ${{ secrets.POLARIS_CLEANUP_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          CLEANUP_TOKEN: ${{ secrets.POLARIS_CLEANUP_TOKEN }}
           CHECKPOINT_OK: ${{ steps.checkpoint.outputs.ok }}
         run: python3 -B nettoyage_workflow.py execute
       - name: Relevé après tentative de suppression

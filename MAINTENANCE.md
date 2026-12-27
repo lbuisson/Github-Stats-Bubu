@@ -1,4 +1,4 @@
-# Maintenance de Github-Stats-Bubu — v1.1.1
+# Maintenance de Github-Stats-Bubu — v1.1.2
 
 Le [tableau de bord](README.md) contient exclusivement des statistiques et leurs sources. Ce dépôt n'est pas un module Foundry. Il ne distribue aucun module et ne touche pas aux fichiers de jeu. Aucun suivi des joueurs, aucune télémétrie.
 
@@ -25,10 +25,16 @@ Ne pas supprimer manuellement depuis Releases : utiliser le [workflow Nettoyage 
 5. Le traitement refait le checkpoint et refuse si la version est protégée, le compteur de la cible a évolué, le manifeste est incohérent, la sauvegarde date de plus de dix minutes ou la confirmation n'est pas exacte. Après tentative, le relevé contrôle le cumul. Le tag Git est conservé. Aucune suppression automatique planifiée.
 6. Si un traitement échoue, consulter le résumé ; vérifier l'état des publications et relancer un relevé manuel avant toute autre intervention. Ne jamais supprimer Latest.
 
+### Contrôle après retrait
+
+Après acceptation par GitHub, le workflow enregistre le retrait et relit les publications immédiatement, puis après des pauses de 2, 4, 8, 16 et 30 secondes si la cible figure encore à l’identique dans la liste. Seules les lectures sont répétées. Latest, les identifiants des autres publications et ZIP, leurs compteurs et le manifeste stable sont contrôlés. Une anomalie réelle ou une cible encore visible à la sixième lecture provoque une alerte. Le relevé suivant vérifie les statistiques même après une tentative en échec.
+
+Ne pas relancer un nettoyage en échec avec « Re-run jobs ». La nouvelle tentative de suppression est bloquée. Vérifier la liste des publications, le relevé après nettoyage et `data/retraits.jsonl`. Pour un retrait déjà accepté, effectuer uniquement un contrôle de lecture et, au besoin, un relevé manuel. Si le retrait n'a pas eu lieu, comprendre la cause avant une nouvelle simulation.
+
 ### Autorisation facultative pour le retrait réel
 
 La simulation et le relevé n'ont besoin d'aucun secret supplémentaire. Pour le retrait réel, créer personnellement un jeton GitHub **fine-grained**, avec uniquement les dépôts de modules sélectionnés et **Contents: Read and write**. Définir une expiration courte adaptée à la maintenance. Dans le dépôt **Github-Stats-Bubu** → Settings → Secrets and variables → Actions → New repository secret, enregistrer le jeton sous `POLARIS_CLEANUP_TOKEN`. Ne pas le coller dans le chat, le code ou les journaux. Révoquer le jeton s'il n'est plus requis. Sans ce secret, le retrait réel échoue sans suppression. Restreindre les droits d'écriture du dépôt central aux personnes de confiance. Ajouter un nouveau dépôt au périmètre du jeton uniquement si nécessaire.
-Le jeton est utilisé uniquement pour le DELETE de la publication choisie ; les autres opérations restent des lectures ou des écritures sur le dépôt de statistiques.
+Le jeton dédié est transmis uniquement à la commande DELETE de la publication choisie. Les lectures de l’API utilisent le jeton intégré de GitHub Actions pour limiter les erreurs de quota anonyme ; les autres opérations restent des lectures ou des écritures sur le dépôt de statistiques.
 
 ### Si du nettoyage manuel est indispensable
 

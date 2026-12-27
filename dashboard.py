@@ -146,7 +146,7 @@ Dernier relevé statistique : {stamp} (Paris).
 """)
     save("README.md", f"""# Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.1** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.2** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 

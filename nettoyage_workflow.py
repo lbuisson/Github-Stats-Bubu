@@ -2,10 +2,11 @@
 import json
 import os
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from stats import MODULES, CENTRES, VERSION, collect, require, read_history, run
-from supervision import validate_manifest, RETIREMENTS, write_jsonl
+from stats import MODULES, CENTRES, VERSION, collect, require, read_history
+from supervision import validate_manifest, RETIREMENTS, read_jsonl, write_jsonl
 
 PLAN = Path("plan-nettoyage.json")
 
@@ -73,37 +74,73 @@ def make_plan():
     print("\n".join(lines))
 
 
+# Après un retrait accepté, GitHub peut encore retourner l'ancienne liste.
+# Seules les lectures sont répétées, jamais la commande de suppression.
+READ_DELAYS = (0, 2, 4, 8, 16, 30)
+
+
+def verify_removal(key, before, old):
+    def signature(z):
+        return z["tag"], z["release"], z["asset"], z["zip"]
+
+    expected = {signature(z): z["count"] for z in before["live"] if z != old}
+    require(old in before["live"] and old["tag"] != before["latest"],
+            "Cible de contrôle incohérente")
+    for attempt, delay in enumerate(READ_DELAYS, 1):
+        if delay:
+            print(f"Nouvelle lecture dans {delay} s ({attempt}/{len(READ_DELAYS)}).")
+            time.sleep(delay)
+        after = collect(key)
+        require(after["latest"] == before["latest"], "Latest a changé après le retrait")
+        seen = {signature(z): z["count"] for z in after["live"]}
+        pending = seen.pop(signature(old), None)
+        require(seen.keys() == expected.keys(),
+                "Publication remplacée, inattendue ou manquante après le retrait")
+        require(all(seen[s] >= n for s, n in expected.items()),
+                "Baisse de compteur sur une version conservée")
+        if pending is None:
+            validate_manifest(key, after)
+            print(f"Retrait et manifeste vérifiés à la lecture {attempt}.")
+            return after
+        require(pending == old["count"], "Compteur de la cible modifié après le retrait")
+        print("La publication retirée figure encore dans la réponse de GitHub.")
+    raise ValueError("Retrait accepté mais toujours visible après six lectures. "
+                     "Vérifier le relevé suivant sans relancer la suppression.")
+
+
 def execute():
     require(os.getenv("GITHUB_REF") == "refs/heads/main", "Branche interdite")
     require(os.getenv("GITHUB_REPOSITORY") in CENTRES, "Dépôt interdit")
     require(os.getenv("CLEAN_MODE") == "supprimer", "Simulation : suppression interdite")
-    require(os.getenv("GH_TOKEN"), "Configurer le secret POLARIS_CLEANUP_TOKEN")
+    require(os.getenv("GITHUB_RUN_ATTEMPT", "1") == "1",
+            "Relance destructive interdite. Vérifier le retrait puis refaire une simulation.")
+    token = os.environ.pop("CLEANUP_TOKEN", "")
+    require(token, "Configurer le secret POLARIS_CLEANUP_TOKEN")
+    require(os.getenv("GH_TOKEN") and os.environ["GH_TOKEN"] != token,
+            "Jeton GitHub distinct requis pour les lectures")
     p = json.loads(PLAN.read_text())
     row = read_history()[-1]
+    run_id = os.environ["GITHUB_RUN_ID"]
+    require(row["reason"] == "avant-nettoyage" and row["run"] == run_id,
+            "Checkpoint d’une autre exécution")
     require(plan(p["module"], p["tag"], p["retain"], row) == p, "Plan divergent")
-    # Relecture du checkpoint distant (réalisée par le workflow avant cette étape).
     require(os.getenv("CHECKPOINT_OK") == "true", "Checkpoint distant non vérifié")
     key = p["module"]
-    # Lecture publique : ne pas transmettre le jeton de suppression aux lectures.
-    token = os.environ.pop("GH_TOKEN")
-    try:
-        old = authorize(p, os.environ["CLEAN_CONFIRM"], collect(key), datetime.now(timezone.utc))
-    finally:
-        os.environ["GH_TOKEN"] = token
+    before = collect(key)
+    old = authorize(p, os.environ["CLEAN_CONFIRM"], before, datetime.now(timezone.utc))
+    require(not any(r["module"] == key and
+                    (r["release"] == old["release"] or r["asset"] == old["asset"])
+                    for r in read_jsonl(RETIREMENTS)), "Retrait déjà enregistré")
     repo = MODULES[key][1]
-    # Seul appel d'écriture sur un module, limité à la publication explicitement confirmée.
+    # Seul le processus de suppression reçoit le jeton dédié. Aucun nouvel essai.
     subprocess.run(["gh", "api", "--method", "DELETE",
-                    f"repos/lbuisson/{repo}/releases/{int(old['release'])}"], check=True)
-    # Ce journal ne contient aucun secret ; le checkpoint est déjà durable.
+                    f"repos/lbuisson/{repo}/releases/{int(old['release'])}"],
+                   check=True, env={**os.environ, "GH_TOKEN": token})
     write_jsonl(RETIREMENTS, dict(module=key, tag=p["tag"], release=old["release"],
         asset=old["asset"], count=old["count"], at=datetime.now(timezone.utc).isoformat(),
-        run=os.environ["GITHUB_RUN_ID"]))
-    os.environ.pop("GH_TOKEN", None)
-    after = collect(key)
-    require(after["latest"] == p["latest"] and all(z["asset"] != old["asset"] for z in after["live"]),
-            "Contrôle après suppression en échec")
-    validate_manifest(key, after)
-    print("Publication retirée ; étiquette Git conservée.")
+        run=run_id))
+    verify_removal(key, before, old)
+    print("Publication retirée, étiquette Git conservée.")
 
 
 if __name__ == "__main__":
