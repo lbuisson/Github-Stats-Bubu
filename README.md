@@ -1,6 +1,6 @@
 # Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.2** · Relevé du 27/12/2026 à 21 h 11 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.2** · Relevé du 27/12/2026 à 23 h 52 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
@@ -10,7 +10,7 @@
 |---|---|---|---:|---:|---:|---:|
 | Polaris | [Polaris-Calendaria-Bubu](https://github.com/lbuisson/Polaris-Calendaria-Bubu) | v3.0.0 | **18** | 2 | 17 | 0 |
 | Polaris | [Polaris-Dices-Bubu](https://github.com/lbuisson/Polaris-Dices-Bubu) | v1.2.2 | **10** | 1 | 5 | 0 |
-| Polaris | [Polaris-Station-Bubu](https://github.com/lbuisson/Polaris-Station-Bubu) | v1.1.0 | **5** | 5 | 1 | 0 |
+| Polaris | [Polaris-Station-Bubu](https://github.com/lbuisson/Polaris-Station-Bubu) | v1.2.0 | **5** | 0 | 1 | 0 |
 
 Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mises à jour et les essais. Une même personne peut télécharger plusieurs fois. Aucun suivi des joueurs dans Foundry.
 
@@ -83,7 +83,8 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 | Polaris-Dices-Bubu | v1.2.1 | 2 | Disponible |
 | Polaris-Dices-Bubu | v1.2.0 | 1 | Archivée |
 | Polaris-Dices-Bubu | v1.1.0 | 6 | Archivée |
-| Polaris-Station-Bubu | v1.1.0 | 5 | Actuelle |
+| Polaris-Station-Bubu | v1.2.0 | 0 | Actuelle |
+| Polaris-Station-Bubu | v1.1.0 | 5 | Disponible |
 
 ---
 Laurent BUISSON « bubu » · Données GitHub, sans télémétrie Foundry VTT.

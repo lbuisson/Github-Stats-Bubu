@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T20:11:48.595777+00:00",
+  "at": "2026-12-27T22:52:10.819052+00:00",
   "modules": {
     "calendaria": {
       "etat": "OK",
@@ -26,10 +26,10 @@
     },
     "station": {
       "etat": "OK",
-      "version": "v1.1.0",
-      "asset": 948019939,
+      "version": "v1.2.0",
+      "asset": 954855153,
       "manifest": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/download/v1.1.0/Polaris-Station-Abyssale-Bubu-1.1.0.zip",
+      "download": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/download/v1.2.0/Polaris-Station-Abyssale-Bubu-1.2.0.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14.371",
