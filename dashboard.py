@@ -1,9 +1,10 @@
 """Production statique du tableau de bord et des compteurs intégrables."""
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from collections import defaultdict
 from html import escape
-from stats import analyse, MODULES, WEB, STATS, PARIS
+from stats import analyse, MODULES, REGISTRY, WEB, STATS, PARIS
+from supervision import load_health
 
 
 def save(name, value):
@@ -33,41 +34,44 @@ def badge(title, value, color):
 
 
 def chart(order, totals, daily):
-    body = label(30, 38, "POLARIS    /    FOUNDRY VTT", 14, "#81d8f6", 700)
-    body += label(914, 38, "ZIP  •  CUMUL", 14, "#a9c5df", 600, "end")
-    body += label(30, 91, f"{sum(totals.values()):,}".replace(",", " "), 42, "#ffffff", 700)
-    body += label(30, 119, "téléchargements", 16, "#abc8de")
+    body = label(30, 38, "BUBU  /  FOUNDRY VTT", 14, "#81d8f6", 700)
+    body += label(914, 38, "ZIP • CUMUL", 14, "#a9c5df", 600, "end")
+    body += label(30, 93, f"{sum(totals.values()):,}".replace(",", " "), 42, "#ffffff", 700)
+    body += label(30, 120, "téléchargements", 16, "#abc8de")
     for i, key in enumerate(order):
         name, _, _, color = MODULES[key]
-        y = 73 + 42*i
-        body += label(246, y+5, name, 16, "#edf8ff", 600)
-        body += f'<rect x="419" y="{y-7}" width="424" height="14" rx="7" fill="#213e57"/>'
-        w = round(424*totals[key]/max(1, max(totals.values())), 1)
-        body += f'<rect x="419" y="{y-7}" width="{w}" height="14" rx="7" fill="{color}"/>'
+        y = 161 + 40*i
+        display = name if len(name) <= 38 else name[:37] + "…"
+        body += label(30, y+5, display, 16, "#edf8ff", 600)
+        body += f'<rect x="390" y="{y-7}" width="450" height="14" rx="7" fill="#213e57"/>'
+        w = round(450*totals[key]/max(1, max(totals.values())), 1)
+        body += f'<rect x="390" y="{y-7}" width="{w}" height="14" rx="7" fill="{color}"/>'
         body += label(915, y+6, totals[key], 17, color, 700, "end")
+    offset = 161 + 40*len(order)
     dates = list(daily)[-30:]
-    body += label(30, 211, "ÉVOLUTION DU CUMUL", 13, "#a9c5df", 700)
+    body += label(30, offset+15, "ÉVOLUTION DU CUMUL", 13, "#a9c5df", 700)
     if len(dates) < 2:
-        body += label(30, 247, "Premier jour de suivi  ·  La courbe apparaîtra au prochain relevé journalier.", 16)
-        height = 277
+        body += label(30, offset+48, "Premier jour de suivi · La courbe apparaîtra au prochain jour relevé.", 16)
+        height = offset+75
     else:
         vals = [sum(daily[d].values()) for d in dates]
         span = max(1, max(vals)-min(vals))
         pts = [(47 + round(839*(d-dates[0]).days/(dates[-1]-dates[0]).days),
-                324 - round(78*(v-min(vals))/span)) for d, v in zip(dates, vals)]
+                offset+130 - round(78*(v-min(vals))/span)) for d, v in zip(dates, vals)]
         path = " ".join(f"{x},{y}" for x, y in pts)
         body += f'<polyline points="{path}" fill="none" stroke="#50decd" stroke-width="3"/>'
         for i, (x, y) in enumerate(pts):
             body += f'<circle cx="{x}" cy="{y}" r="4" fill="#50decd"/>'
             if i in (0, len(pts)-1):
                 body += label(x, y-12, vals[i], 15, "#ffffff", 600, "middle")
-                body += label(x, 355, dates[i].strftime("%d/%m"), 14, "#abc8de", 500, "middle")
-        height = 375
-    return svg(944, height, "Téléchargements cumulés des modules Polaris", body)
+                body += label(x, offset+159, dates[i].strftime("%d/%m"), 14, "#abc8de", 500, "middle")
+        height = offset+183
+    return svg(944, height, "Téléchargements cumulés des développements de Bubu", body)
 
 
 def table(periods, limit):
-    fields = "| Période | Calendaria | Dices | Station | Total |\n|---|---:|---:|---:|---:|\n"
+    fields = "| Période | " + " | ".join(MODULES[k][0] for k in MODULES) + " | Total |\n"
+    fields += "|---|" + "---:|" * (len(MODULES)+1) + "\n"
     return fields + "\n".join(f"| {d} | " + " | ".join(str(values[k]) for k in MODULES)
                               + f" | **{sum(values.values())}** |"
                               for d, values in list(periods.items())[::-1][:limit])
@@ -78,10 +82,28 @@ def render(rows):
     latest = rows[-1]
     end = max(daily)
     totals = daily[end]
-    order = sorted(MODULES, key=lambda k: -totals[k])
+    order = sorted(latest["modules"], key=lambda k: -totals[k])
     stamp = datetime.fromisoformat(latest["at"]).astimezone(PARIS).strftime("%d/%m/%Y à %H h %M")
     save("visuels/classement.svg", chart(order, totals, daily))
     entries, versions = [], []
+    windows = {n: {k: sum(v[k] for d, v in changes.items() if d >= end - timedelta(days=n-1))
+                   for k in MODULES} for n in (7, 30, 90, 365)}
+    health = load_health()
+    health_rows = []
+    for k in order:
+        h = (health or {}).get("modules", {}).get(k, {})
+        status = "OK" if h.get("version") == latest["modules"][k]["latest"] and h.get("etat") == "OK" and health.get("at") == latest["at"] else "Non vérifié"
+        health_rows.append(f"| {MODULES[k][0]} | {status} | {h.get('version', '—')} |")
+    warns = (health or {}).get("anomalies", [])
+    alert = ("⚠️ Disparition non confirmée lors du dernier relevé. Cumul conservé ; consulter [les anomalies](data/anomalies.jsonl)." if warns else
+             "Aucune disparition non confirmée lors du dernier contrôle." if health and health.get("at") else "Contrôle des manifestes en attente du premier relevé 1.1.0.")
+    star_days = {}
+    for row in rows:
+        day = datetime.fromisoformat(row["at"]).astimezone(PARIS).date()
+        star_days[day] = {k: row["modules"].get(k, {}).get("stars", 0) for k in MODULES}
+    window_rows = "\n".join(f"| {MODULES[k][0]} | " + " | ".join(str(windows[n][k]) for n in windows) + " |" for k in order)
+    window_rows += "\n| **Total** | " + " | ".join(str(sum(windows[n].values())) for n in windows) + " |"
+    star_rows = "\n".join(f"| {MODULES[k][0]} | {latest['modules'][k]['stars']} | {latest['modules'][k]['stars'] - next(r['modules'][k]['stars'] for r in rows if k in r['modules']):+d} |" for k in order)
     for k in order:
         title, repo, _, color = MODULES[k]
         current = latest["modules"][k]
@@ -93,35 +115,66 @@ def render(rows):
                                   ("30j", "30 jours", rolling[k])]:
             save(f"badges/{k}-{code}.svg", badge(name, count, color))
         url = WEB + repo
-        entries.append(f"| [{title}]({url}) | [{tag}]({url}/releases/latest) | **{totals[k]}** | "
-                       f"{by_tag[tag]} | {rolling[k]} | {current['stars']} | "
-                       f"[ZIP]({url}/releases/download/{tag}/{MODULES[k][2]}-{tag.lstrip('v')}.zip) · "
-                       f"[Manifeste]({url}/releases/latest/download/module.json) |")
+        entries.append(f"| {REGISTRY[k]['jeu']} | [{title}]({url}) | {tag} | **{totals[k]}** | "
+                       f"{by_tag[tag]} | {rolling[k]} | {current['stars']} |")
         for t, count in reversed(by_tag.items()):
             status = "Actuelle" if t == tag else ("Disponible" if any(z["tag"] == t for z in current["live"]) else "Archivée")
             versions.append(f"| {title} | {t} | {count} | {status} |")
-    for name, mapping in [("jours", changes), ("mois", monthly), ("cumuls", daily)]:
+    for name, mapping in [("jours", changes), ("mois", monthly), ("cumuls", daily), ("etoiles", star_days)]:
         lines = ["periode," + ",".join(MODULES) + ",total"]
         for d, v in mapping.items():
             lines.append(",".join([str(d), *(str(v[k]) for k in MODULES), str(sum(v.values()))]))
         save("data/" + name + ".csv", "\n".join(lines))
-    save("README.md", f"""# Polaris-Stats-Bubu
+    games = sorted({REGISTRY[k]["jeu"] for k in order})
+    game_rows = "\n".join(
+        f"| {g} | {sum(REGISTRY[k]['jeu'] == g for k in order)} | "
+        f"{sum(totals[k] for k in order if REGISTRY[k]['jeu'] == g)} | "
+        f"{sum(rolling[k] for k in order if REGISTRY[k]['jeu'] == g)} | "
+        f"{sum(latest['modules'][k]['stars'] for k in order if REGISTRY[k]['jeu'] == g)} |"
+        for g in games)
+    save("SUPERVISION.md", f"""# Supervision des développements de Bubu
 
-**Modules Polaris pour Foundry VTT** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
+Dernier relevé statistique : {stamp} (Paris).
+
+| Module | Manifeste + ZIP (métadonnées) | Version vérifiée |
+|---|---|---|
+{chr(10).join(health_rows)}
+
+{alert}
+
+[Contrôles GitHub Actions]({STATS}/actions) · [Rapport de santé](data/sante.json) · [Historique des anomalies](data/anomalies.jsonl) · [Maintenance](MAINTENANCE.md)
+""")
+    save("README.md", f"""# Github-Stats-Bubu
+
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.0** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
 ## Classement des modules
 
-| Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles | Installation |
-|---|---|---:|---:|---:|---:|---|
+| Jeu | Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles |
+|---|---|---|---:|---:|---:|---:|
 {chr(10).join(entries)}
 
 Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mises à jour et les essais. Une même personne peut télécharger plusieurs fois. Aucun suivi des joueurs dans Foundry.
 
-**Début du suivi le {min(daily).strftime('%d/%m/%Y')}.** Le cumul comprend les {sum(a['count'] for m in rows[0]['modules'].values() for a in m['live'])} téléchargements déjà observés au départ. Les indicateurs de période comptent les nouveaux téléchargements constatés après ce relevé initial. Les anciennes publications supprimées avant cette date sont exclues.
+**Début du suivi le {min(daily).strftime('%d/%m/%Y')}.** Les cumuls incluent les téléchargements déjà observés au premier relevé de chaque module ; les périodes ne comptent que les écarts constatés ensuite. Les publications supprimées avant le suivi sont exclues. Les modules couvrent plusieurs jeux au fur et à mesure des développements.
+
+**Total des ZIP suivis : {sum(totals.values())}** · **{len(order)} modules** · **{len(games)} jeu{"" if len(games)==1 else "x"}**
+
+## Statistiques par jeu
+
+| Jeu | Modules | ZIP cumulés | 30 jours | Étoiles |
+|---|---:|---:|---:|---:|
+{game_rows}
 
 ## Nouveaux téléchargements
+
+| Module | 7 jours | 30 jours | 90 jours | 365 jours |
+|---|---:|---:|---:|---:|
+{window_rows}
+
+Les fenêtres se terminent au dernier relevé et couvrent seulement l’historique disponible.
 
 ### Par jour
 
@@ -135,19 +188,26 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 
 [Export journalier](data/jours.csv) · [Export mensuel](data/mois.csv) · [Cumuls](data/cumuls.csv) · [Relevés GitHub](data/releves.jsonl)
 
+## Étoiles GitHub
+
+| Module | Étoiles | Variation depuis le début du suivi |
+|---|---:|---:|
+{star_rows}
+
+[Historique journalier des étoiles](data/etoiles.csv)
+
+## Début du suivi par module
+
+| Module | Premier relevé | ZIP déjà observés au départ |
+|---|---|---:|
+{chr(10).join(f"| {MODULES[k][0]} | {next(r['at'] for r in rows if k in r['modules'])[:10]} | {sum(z['count'] for z in next(r['modules'][k] for r in rows if k in r['modules'])['live'])} |" for k in order)}
+
 ## Historique par version
 
 | Module | Version | ZIP cumulés | Publication |
 |---|---|---:|---|
 {chr(10).join(versions)}
 
-## Avant un nettoyage
-
-[Créer une sauvegarde dans GitHub Actions]({STATS}/actions/workflows/stats.yml) · [Procédure et contrôles](MAINTENANCE.md) · [Sauvegardes](sauvegardes)
-
-Choisir **Run workflow → main → avant-nettoyage**. Attendre la réussite et vérifier le relevé avant de retirer une ancienne publication. Le relevé quotidien et cette sauvegarde ne suppriment aucun fichier des modules.
-
 ---
-
-Laurent BUISSON « bubu » · [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson)
+Laurent BUISSON « bubu » · Données GitHub, sans télémétrie Foundry VTT.
 """)

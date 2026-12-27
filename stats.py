@@ -13,14 +13,34 @@ from zoneinfo import ZoneInfo
 PARIS = ZoneInfo("Europe/Paris")
 HISTORY = Path("data/releves.jsonl")
 OWNER = "lbuisson"
-MODULES = {
-    "calendaria": ("Calendaria", "Polaris-Calendaria-Bubu", "polaris-calendaria", "#50decd"),
-    "dices": ("Dices", "Polaris-Dices-Bubu", "Polaris-Dices-Bubu", "#60b8ff"),
-    "station": ("Station abyssale", "Polaris-Station-Bubu", "Polaris-Station-Abyssale-Bubu", "#ffc270"),
-}
 VERSION = re.compile(r"v?(\d+\.\d+\.\d+)")
-WEB = "https://github.com/lbuisson/"
-STATS = WEB + "Polaris-Stats-Bubu"
+WEB = "https://github.com/" + OWNER + "/"
+CENTRES = (OWNER + "/Polaris-Stats-Bubu", OWNER + "/Github-Stats-Bubu")
+CENTRE = os.getenv("GITHUB_REPOSITORY", CENTRES[0])
+if CENTRE not in CENTRES:
+    raise ValueError("Dépôt central inattendu")
+STATS = "https://github.com/" + CENTRE
+
+
+def load_registry():
+    registry = json.loads(Path(__file__).with_name("modules.json").read_text(encoding="utf-8"))
+    if not isinstance(registry, dict) or not registry:
+        raise ValueError("Registre vide")
+    for key, m in registry.items():
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", key) or any(
+            not re.fullmatch(r"[A-Za-z0-9._-]+", m[x]) for x in ("depot", "prefixe_zip", "id_foundry")
+        ) or not re.fullmatch(r"#[a-fA-F0-9]{6}", m["couleur"]) or any(
+            not m[x] or any(c in m[x] for c in "|<>\r\n") for x in ("nom", "jeu")
+        ):
+            raise ValueError("Registre invalide")
+    if len({m["depot"].lower() for m in registry.values()}) != len(registry):
+        raise ValueError("Dépôt en double")
+    return registry
+
+
+REGISTRY = load_registry()
+MODULES = {k: (m["nom"], m["depot"], m["prefixe_zip"], m["couleur"]) for k, m in REGISTRY.items()}
+
 
 
 def require(condition, reason):
@@ -29,7 +49,7 @@ def require(condition, reason):
 
 
 def api(path):
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "Polaris-Stats-Bubu"}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "Github-Stats-Bubu"}
     if token := os.getenv("GH_TOKEN"):
         headers["Authorization"] = "Bearer " + token
     req = Request("https://api.github.com/repos/lbuisson/" + path, headers=headers)
@@ -83,15 +103,21 @@ def day(row):
 
 
 def analyse(rows):
-    # Le dernier compteur de chaque fichier reste acquis quand la publication disparaît.
+    # Le dernier compteur de chaque ZIP reste acquis, même après retrait.
+    # Un module ajouté ultérieurement a son propre relevé de départ (sans antidatage).
     ledger = {k: {} for k in MODULES}
-    daily = {}
+    daily, changes, monthly = {}, {}, {}
     previous = ""
+    seen = set()
     for row in rows:
         require(row["at"] > previous, "Horodatage hors séquence")
         previous = row["at"]
-        for k in MODULES:
-            data = row["modules"][k]
+        require(set(row["modules"]) <= set(MODULES) and seen <= set(row["modules"]),
+                "Module historique retiré du registre ou du relevé")
+        before = {k: sum(z["count"] for z in ledger[k].values()) for k in MODULES}
+        date = day(row)
+        delta = changes.setdefault(date, {k: 0 for k in MODULES})
+        for k, data in row["modules"].items():
             require(any(a["tag"] == data["latest"] for a in data["live"]), "Relevé incomplet")
             for z in data["live"]:
                 old = ledger[k].get(z["asset"])
@@ -99,19 +125,16 @@ def analyse(rows):
                     require(old["count"] <= z["count"] and old["tag"] == z["tag"],
                             f"{k} · baisse du compteur ou réaffectation du ZIP")
                 ledger[k][z["asset"]] = z
-        totals = {k: sum(a["count"] for a in ledger[k].values()) for k in MODULES}
-        if len(daily) == 0:
-            baseline = totals.copy()
-        daily[day(row)] = totals
+            total = sum(z["count"] for z in ledger[k].values())
+            if k in seen:
+                delta[k] += total - before[k]
+            seen.add(k)
+        daily[date] = {k: sum(z["count"] for z in ledger[k].values()) for k in MODULES}
     require(daily, "Historique absent")
-    changes, monthly = {}, {}
-    last = baseline
-    for date, totals in daily.items():
-        changes[date] = {k: totals[k] - last[k] for k in MODULES}
+    for date, delta in changes.items():
         month = monthly.setdefault(date.strftime("%Y-%m"), defaultdict(int))
         for k in MODULES:
-            month[k] += changes[date][k]
-        last = totals
+            month[k] += delta[k]
     cutoff = max(daily) - timedelta(days=29)
     rolling = {k: sum(v[k] for d, v in changes.items() if d >= cutoff) for k in MODULES}
     return ledger, daily, changes, monthly, rolling
@@ -135,12 +158,25 @@ def append(modules, reason, run="", at=None):
     return rows
 
 
-if __name__ == "__main__":
+def run(mode=None):
     from dashboard import render
-    reason = os.getenv("MODE") or "quotidien"
-    require(reason in ("quotidien", "manuel", "avant-nettoyage"), "Mode invalide")
-    rows = append({k: collect(k) for k in MODULES}, reason, os.getenv("GITHUB_RUN_ID", ""))
+    from supervision import check, persist, fingerprint
+    reason = mode or os.getenv("MODE") or "quotidien"
+    require(reason in ("quotidien", "manuel", "avant-nettoyage", "apres-nettoyage", "publication", "poll"), "Mode invalide")
+    previous = read_history()[-1]["modules"]
+    modules = {k: collect(k) for k in MODULES}
+    if reason == "poll":
+        if fingerprint(modules) == fingerprint(previous):
+            print("Aucun changement de publication (aucun nouveau relevé).")
+            return False
+        reason = "publication"
+    now = datetime.now(timezone.utc).isoformat(timespec="microseconds")
+    report = check(modules, previous, now)
+    rows = append(modules, reason, os.getenv("GITHUB_RUN_ID", ""), at=now)
+    warning = persist(report)
     render(rows)
+    if warning:
+        print("::warning::Disparition non confirmée d’un ZIP ; historique préservé.")
     if reason == "avant-nettoyage":
         record = Path("sauvegardes") / (rows[-1]["at"].replace(":", "-") + ".json")
         record.parent.mkdir(exist_ok=True)
@@ -152,3 +188,13 @@ if __name__ == "__main__":
         if summary := os.getenv("GITHUB_STEP_SUMMARY"):
             with open(summary, "a") as f:
                 print(f"[Relevé avant nettoyage]({STATS}/blob/main/{record})", file=f)
+    if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a") as f:
+            print("### Santé des manifestes\n" + "\n".join(f"- {k}: {v['etat']} ({v['version']})" for k,v in report["modules"].items()), file=f)
+            if warning:
+                print("⚠️ Disparition non confirmée : consulter data/anomalies.jsonl.", file=f)
+    return True
+
+
+if __name__ == "__main__":
+    run()

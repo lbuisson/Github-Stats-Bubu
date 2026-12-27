@@ -1,0 +1,5 @@
+{
+  "calendaria": {"nom": "Polaris-Calendaria-Bubu", "jeu": "Polaris", "depot": "Polaris-Calendaria-Bubu", "prefixe_zip": "polaris-calendaria", "id_foundry": "polaris-calendaria", "couleur": "#50decd"},
+  "dices": {"nom": "Polaris-Dices-Bubu", "jeu": "Polaris", "depot": "Polaris-Dices-Bubu", "prefixe_zip": "Polaris-Dices-Bubu", "id_foundry": "Polaris-Dices-Bubu", "couleur": "#60b8ff"},
+  "station": {"nom": "Polaris-Station-Bubu", "jeu": "Polaris", "depot": "Polaris-Station-Bubu", "prefixe_zip": "Polaris-Station-Abyssale-Bubu", "id_foundry": "polaris-station", "couleur": "#ffc270"}
+}

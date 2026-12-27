@@ -1,0 +1,20 @@
+name: Tests Github-Stats-Bubu
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B -m unittest -v
+      - name: Vérifier les scripts et la génération
+        run: |
+          python3 -B -m compileall -q .
+          bash -n scripts/*.sh
+          python3 -B -c 'from dashboard import render; from stats import read_history; render(read_history())'
+          git diff --exit-code -- data/releves.jsonl sauvegardes
