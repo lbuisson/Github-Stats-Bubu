@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-28T18:38:13.622936+00:00",
+  "at": "2026-12-28T18:42:29.826944+00:00",
   "modules": {
     "calendaria": {
       "etat": "OK",
-      "version": "v3.1.0",
-      "asset": 960199966,
+      "version": "v3.2.0",
+      "asset": 960219046,
       "manifest": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.1.0/polaris-calendaria-3.1.0.zip",
+      "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.2.0/polaris-calendaria-3.2.0.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14"
