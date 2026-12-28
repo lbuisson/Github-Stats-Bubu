@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-28T18:48:05.317805+00:00",
+  "at": "2026-12-28T22:42:19.275257+00:00",
   "modules": {
     "calendaria": {
       "etat": "OK",
-      "version": "v3.3.0",
-      "asset": 960246692,
+      "version": "v3.4.0",
+      "asset": 961080731,
       "manifest": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.3.0/polaris-calendaria-3.3.0.zip",
+      "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.4.0/polaris-calendaria-3.4.0.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14"
@@ -26,10 +26,10 @@
     },
     "station": {
       "etat": "OK",
-      "version": "v1.2.1",
-      "asset": 954889280,
+      "version": "v1.2.2",
+      "asset": 961191450,
       "manifest": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/download/v1.2.1/Polaris-Station-Abyssale-Bubu-1.2.1.zip",
+      "download": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/download/v1.2.2/Polaris-Station-Abyssale-Bubu-1.2.2.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14.371",
