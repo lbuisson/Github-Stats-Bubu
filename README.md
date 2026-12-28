@@ -77,7 +77,7 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 | Polaris-Calendaria-Bubu | v3.4.0 | 2 | Actuelle |
 | Polaris-Calendaria-Bubu | v3.3.0 | 2 | Disponible |
 | Polaris-Calendaria-Bubu | v3.2.0 | 2 | Archivée |
-| Polaris-Calendaria-Bubu | v3.1.0 | 2 | Disponible |
+| Polaris-Calendaria-Bubu | v3.1.0 | 2 | Archivée |
 | Polaris-Calendaria-Bubu | v3.0.0 | 2 | Disponible |
 | Polaris-Calendaria-Bubu | v2.3.1 | 4 | Disponible |
 | Polaris-Calendaria-Bubu | v2.1.0 | 2 | Archivée |
