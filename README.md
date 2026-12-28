@@ -1,6 +1,6 @@
 # Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.2** · Relevé du 28/12/2026 à 19 h 11 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.2** · Relevé du 28/12/2026 à 19 h 38 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
@@ -8,7 +8,7 @@
 
 | Jeu | Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles |
 |---|---|---|---:|---:|---:|---:|
-| Polaris | [Polaris-Calendaria-Bubu](https://github.com/lbuisson/Polaris-Calendaria-Bubu) | v3.0.0 | **18** | 2 | 17 | 0 |
+| Polaris | [Polaris-Calendaria-Bubu](https://github.com/lbuisson/Polaris-Calendaria-Bubu) | v3.1.0 | **18** | 0 | 17 | 0 |
 | Polaris | [Polaris-Dices-Bubu](https://github.com/lbuisson/Polaris-Dices-Bubu) | v1.2.2 | **10** | 1 | 5 | 0 |
 | Polaris | [Polaris-Station-Bubu](https://github.com/lbuisson/Polaris-Station-Bubu) | v1.2.1 | **7** | 1 | 3 | 0 |
 
@@ -74,7 +74,8 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 
 | Module | Version | ZIP cumulés | Publication |
 |---|---|---:|---|
-| Polaris-Calendaria-Bubu | v3.0.0 | 2 | Actuelle |
+| Polaris-Calendaria-Bubu | v3.1.0 | 0 | Actuelle |
+| Polaris-Calendaria-Bubu | v3.0.0 | 2 | Disponible |
 | Polaris-Calendaria-Bubu | v2.3.1 | 4 | Disponible |
 | Polaris-Calendaria-Bubu | v2.1.0 | 2 | Archivée |
 | Polaris-Calendaria-Bubu | v2.2.0 | 2 | Archivée |
