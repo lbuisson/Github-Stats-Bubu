@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-28T23:16:43.790184+00:00",
+  "at": "2026-12-28T23:19:41.180329+00:00",
   "files": {
     "data/anomalies.jsonl": [
       0,
       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     ],
     "data/releves.jsonl": [
-      71485,
-      "4cb4462eb74fd6d6c3e9b8fc16fdc865928a468e413833726e1db9aebe2b32d2"
+      72583,
+      "5979219f938bf392f95d0bf227643ab302ea3264fb0ee03eaefe9b709e9f728f"
     ],
     "data/retraits.jsonl": [
       1604,
@@ -168,6 +168,10 @@
     "sauvegardes/2026-12-28T23-16-43.790184+00-00.json": [
       1868,
       "b6ca5ffb1b0376339304c171eada373a2df35036cd4c6d89cf70e50ce52a66f8"
+    ],
+    "sauvegardes/2026-12-28T23-19-41.180329+00-00.json": [
+      1868,
+      "ef576b5ed8d34819bf77bcfcdef20afbcba4ba4c537055d8632f3eb0d930f724"
     ]
   },
   "modules": {
@@ -187,7 +191,7 @@
       "polaris-station"
     ]
   },
-  "rows": 68,
+  "rows": 69,
   "totals": {
     "calendaria": 26,
     "dices": 11,
