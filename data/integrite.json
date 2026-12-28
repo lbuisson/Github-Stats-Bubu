@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-28T18:11:32.421528+00:00",
+  "files": {
+    "data/anomalies.jsonl": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "data/releves.jsonl": [
+      45684,
+      "90f0e2a9a200d572f7e8d060ea7514f5dc35d89946c4e1ee285fe72e461b775f"
+    ],
+    "data/retraits.jsonl": [
+      1016,
+      "964cf460e0ca782dee5f950963f3073d40acfa23d688a31f7d1ad5615bbbbeb6"
+    ],
+    "sauvegardes/2026-12-27T10-18-21.587422+00-00.json": [
+      946,
+      "c3e121c73bb3abe65a3677e8273cbaf0509c88f8d79632bf4e5f219ae358c154"
+    ],
+    "sauvegardes/2026-12-27T13-56-41.609001+00-00.json": [
+      946,
+      "dd84263c3bf64aca84e8c562dc3aec4f6bfb2839ffc863c3035379c476854b98"
+    ],
+    "sauvegardes/2026-12-27T14-08-00.005285+00-00.json": [
+      946,
+      "f782a6c8edbe77ebdf85787de9570eb69fa7a076cd72edeff3dfd9c8fbb8596b"
+    ],
+    "sauvegardes/2026-12-27T15-07-10.350659+00-00.json": [
+      1486,
+      "3c6b693a9cd25e38e090411c19c91c2adf53b5db48659bf1805eb6275c627768"
+    ],
+    "sauvegardes/2026-12-27T18-59-28.332837+00-00.json": [
+      2206,
+      "741875b12e64c3dfe179d51d4a0b63dc2a9ad5a69d3e2dede2573b957c8b6668"
+    ],
+    "sauvegardes/2026-12-27T19-52-33.490018+00-00.json": [
+      2386,
+      "3e94a851a4208b3b61e6b5b24f84eede0f69ff7ff2bf65c5a4d2748e22bc421d"
+    ],
+    "sauvegardes/2026-12-27T20-00-15.137403+00-00.json": [
+      2386,
+      "898a8bd8fadfc92ceebda46c39de474cef11ab3b90b200e696cf48cac91b25e3"
+    ],
+    "sauvegardes/2026-12-27T20-05-42.303273+00-00.json": [
+      2386,
+      "aa17dde1f4a3bbed540f54917ace79612f13fa76cdafe06a34ad03dc90cc2272"
+    ],
+    "sauvegardes/2026-12-27T20-07-03.894821+00-00.json": [
+      2206,
+      "d4a3f762f758e0dc76966d17bfcc6c25ecc76ea79727a551232cbbedaf69ea79"
+    ],
+    "sauvegardes/2026-12-27T20-07-30.027745+00-00.json": [
+      2026,
+      "bba112d7ced7ec2db8dc3ac8c33cdff1c187867b3e7a3cf3e92fe2b1e26a95e7"
+    ],
+    "sauvegardes/2026-12-27T20-08-59.745673+00-00.json": [
+      1846,
+      "28bdb8c16875dc8e7ce1b641c841fd7094e6ddf561ee69f7da8038e5d201ffcc"
+    ],
+    "sauvegardes/2026-12-27T20-09-30.231862+00-00.json": [
+      1846,
+      "2e6e36f535fe52419ba350a9f93206c157f7450421e3e6b1c750b1226f56a5b4"
+    ],
+    "sauvegardes/2026-12-27T20-10-28.007545+00-00.json": [
+      1666,
+      "f43b0bffd0b8350508ac7baa3c98ba04ecb2df97194ff6f6208fdd66902d138d"
+    ],
+    "sauvegardes/2026-12-27T20-10-55.653420+00-00.json": [
+      1486,
+      "c0f167c01dc3b4caf345e1c28f3ae9a7416b3a98af68570cd8da8b93d19d07f9"
+    ],
+    "sauvegardes/2026-12-27T22-55-59.842885+00-00.json": [
+      1497,
+      "161cb860f03b2dbbf05fa2b773344379ed713e7a026cae5ebd2d74858c815f30"
+    ],
+    "sauvegardes/2026-12-27T22-56-35.380910+00-00.json": [
+      1497,
+      "02bc8da4be5f95e90ac053ead7b84f2a8a641d6d958c551c2474a5d213846e9a"
+    ],
+    "sauvegardes/2026-12-27T22-57-17.538173+00-00.json": [
+      1497,
+      "04fba9fe45c5a74bd51cdb2d1b1e715a55ab125fc82833cedc173c25cab3d6d3"
+    ],
+    "sauvegardes/2026-12-28T18-09-03.838834+00-00.json": [
+      1688,
+      "a51f621e5871efaf2b527ce2b7d5e2ae0e06a011495f49bd05062e555cd1531a"
+    ],
+    "sauvegardes/2026-12-28T18-11-24.679407+00-00.json": [
+      1688,
+      "db1839b055d04caaaaca95b29168055a349cbe28b7aea43b46f12112be184d16"
+    ]
+  },
+  "modules": {
+    "calendaria": [
+      "Polaris-Calendaria-Bubu",
+      "polaris-calendaria",
+      "polaris-calendaria"
+    ],
+    "dices": [
+      "Polaris-Dices-Bubu",
+      "Polaris-Dices-Bubu",
+      "Polaris-Dices-Bubu"
+    ],
+    "station": [
+      "Polaris-Station-Bubu",
+      "Polaris-Station-Abyssale-Bubu",
+      "polaris-station"
+    ]
+  },
+  "rows": 46,
+  "totals": {
+    "calendaria": 18,
+    "dices": 10,
+    "station": 7
+  }
+}

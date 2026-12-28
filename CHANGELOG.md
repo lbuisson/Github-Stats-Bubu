@@ -1,5 +1,11 @@
 # Historique
 
+## 1.2.0 — Sécurité et intégrité des données
+
+- Contrôle des empreintes, cumuls, checkpoints, retraits et identités. Sauvegarde avec essai de restauration isolé.
+- Actions épinglées, règle de protection importable, contrôle des règles et rappel d’expiration du jeton.
+- Simulation obligatoire avant retrait, vérification de tout l’inventaire et conservation minimale de deux versions.
+
 ## 1.1.2 — Vérification après nettoyage
 
 - Répéter uniquement les lectures lorsque GitHub affiche encore la publication retirée, avec six contrôles au maximum.

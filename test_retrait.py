@@ -47,6 +47,7 @@ class RetraitTests(FixtureTestCase):
         enter(patch.object(workflow, "PLAN", plan_path))
         enter(patch.object(workflow, "RETIREMENTS", self.journal))
         enter(patch.object(workflow, "read_history", return_value=[self.row]))
+        self.validation = enter(patch.object(workflow, "validate_simulation"))
         self.delete = enter(patch("nettoyage_workflow.subprocess.run"))
         self.sleep = enter(patch("nettoyage_workflow.time.sleep"))
         self.manifest = enter(patch.object(workflow, "validate_manifest"))
