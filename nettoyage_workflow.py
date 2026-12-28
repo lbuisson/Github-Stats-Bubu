@@ -8,6 +8,8 @@ from pathlib import Path
 from stats import MODULES, CENTRES, VERSION, collect, require, read_history
 from supervision import validate_manifest, RETIREMENTS, read_jsonl, write_jsonl
 
+from securite import compare_inventory, validate_simulation
+
 PLAN = Path("plan-nettoyage.json")
 
 
@@ -43,6 +45,7 @@ def authorize(p, confirmation, live, now, fetch=None):
     require(0 <= age < 600, "Sauvegarde expirée")
     protected, eligible = candidates(live, p["retain"])
     require(live["latest"] == p["latest"], "Latest a changé")
+    compare_inventory(p, protected, eligible, tag)
     # Les téléchargements supplémentaires sur la version actuelle ne bloquent pas.
     signature = lambda z: (z["tag"], z["release"], z["asset"], z["zip"])
     require([signature(z) for z in protected] == [signature(z) for z in p["protected"]],
@@ -125,6 +128,7 @@ def execute():
             "Checkpoint d’une autre exécution")
     require(plan(p["module"], p["tag"], p["retain"], row) == p, "Plan divergent")
     require(os.getenv("CHECKPOINT_OK") == "true", "Checkpoint distant non vérifié")
+    validate_simulation(p, datetime.now(timezone.utc))
     key = p["module"]
     before = collect(key)
     old = authorize(p, os.environ["CLEAN_CONFIRM"], before, datetime.now(timezone.utc))

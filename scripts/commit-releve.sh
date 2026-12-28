@@ -2,6 +2,9 @@
 set -euo pipefail
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+python3 -B integrite.py sceller
+if [[ -d plans ]]; then git add -- plans; fi
+if [[ -d rapports ]]; then git add -- rapports; fi
 git add -- README.md SUPERVISION.md data badges visuels sauvegardes
 if git diff --cached --quiet; then
   echo "Aucune donnée nouvelle."

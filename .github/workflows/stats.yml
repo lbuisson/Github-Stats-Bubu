@@ -29,9 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+      - run: python3 -B integrite.py verifier
       - name: Tester les compteurs
         run: python3 -B -m unittest -v
       - name: Relever les ZIP et contrôler les manifestes
@@ -41,6 +42,8 @@ jobs:
           MODE: ${{ inputs.mode || (github.event_name == 'schedule' && (github.event.schedule == '37 21 * * *' && 'quotidien' || 'poll')) || (github.event_name == 'repository_dispatch' && 'publication') || 'manuel' }}
         run: |
           set -euo pipefail
+          RECOVERY=$(python3 -B incidents.py collecte verifier) || RECOVERY=true
+          export RECOVERY
           python3 -B stats.py
           if ! git diff --quiet -- data/anomalies.jsonl; then echo 'warning=true' >> "$GITHUB_OUTPUT"; fi
       - name: Enregistrer et relire le relevé distant
@@ -49,4 +52,9 @@ jobs:
         if: failure() || steps.collect.outputs.warning == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash scripts/alerte.sh
+        run: bash scripts/alerte.sh collecte
+      - name: Clore uniquement les alertes de collecte rétablies
+        if: success() && steps.collect.outputs.warning != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B incidents.py collecte retablir

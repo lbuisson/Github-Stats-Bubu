@@ -1,6 +1,6 @@
 # Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.2** · Relevé du 28/12/2026 à 19 h 42 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.3.0** · Relevé du 28/12/2026 à 19 h 42 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
@@ -50,7 +50,7 @@ Les fenêtres se terminent au dernier relevé et couvrent seulement l’historiq
 
 Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours comprennent la journée en cours et les 29 précédentes, dans la limite de l’historique disponible.
 
-[Export journalier](data/jours.csv) · [Export mensuel](data/mois.csv) · [Cumuls](data/cumuls.csv) · [Relevés GitHub](data/releves.jsonl)
+[Rapports mensuels par module et par jeu](rapports/) · [Export journalier](data/jours.csv) · [Export mensuel](data/mois.csv) · [Cumuls](data/cumuls.csv) · [Relevés GitHub](data/releves.jsonl)
 
 ## Étoiles GitHub
 

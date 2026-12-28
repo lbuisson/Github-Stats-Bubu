@@ -10,11 +10,22 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: python3 -B -m unittest -v
+      - run: python3 -B integrite.py sauvegarder
       - name: Vérifier les scripts et la génération
         run: |
           python3 -B -m compileall -q .
-          bash -n scripts/*.sh
+          for script in scripts/*.sh; do bash -n "$script"; done
           python3 -B -c 'from dashboard import render; from stats import read_history; render(read_history())'
           git diff --exit-code -- data/releves.jsonl sauvegardes
+      - name: Tester en lecture seule la découverte et les règles GitHub
+        if: github.event_name == 'push' && github.repository == 'lbuisson/Github-Stats-Bubu'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLEANUP_EXPIRES: ${{ vars.POLARIS_CLEANUP_EXPIRES }}
+        run: |
+          python3 -B decouverte.py
+          python3 -B securite.py audit

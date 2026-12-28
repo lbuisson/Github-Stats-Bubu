@@ -77,8 +77,26 @@ def table(periods, limit):
                               for d, values in list(periods.items())[::-1][:limit])
 
 
+def badge_errors(rows):
+    ledger, daily, _, _, rolling = analyse(rows)
+    errors = []
+    for k, module in rows[-1]["modules"].items():
+        tag = module["latest"]
+        count = sum(z["count"] for z in ledger[k].values() if z["tag"] == tag)
+        for suffix, title, value in (("total", "ZIP cumulés", daily[max(daily)][k]),
+                                     ("version", tag, count), ("30j", "30 jours", rolling[k])):
+            path = Path(f"badges/{k}-{suffix}.svg")
+            expected = (badge(title, value, MODULES[k][3]) + "\n").encode()
+            if not path.is_file() or path.read_bytes() != expected:
+                errors.append(path.name)
+    return errors
+
+
 def render(rows):
+    from rapports import monthly_reports
     ledger, daily, changes, monthly, rolling = analyse(rows)
+    for path, report in monthly_reports(rows, daily, monthly):
+        save(path, report)
     latest = rows[-1]
     end = max(daily)
     totals = daily[end]
@@ -94,8 +112,9 @@ def render(rows):
         h = (health or {}).get("modules", {}).get(k, {})
         status = "OK" if h.get("version") == latest["modules"][k]["latest"] and h.get("etat") == "OK" and health.get("at") == latest["at"] else "Non vérifié"
         health_rows.append(f"| {MODULES[k][0]} | {status} | {h.get('version', '—')} |")
-    warns = (health or {}).get("anomalies", [])
-    alert = ("⚠️ Disparition non confirmée lors du dernier relevé. Cumul conservé ; consulter [les anomalies](data/anomalies.jsonl)." if warns else
+    from securite import unresolved
+    warns = (health or {}).get("anomalies", []) or (unresolved(rows) if set(latest["modules"]) == set(MODULES) else [])
+    alert = ("⚠️ Disparition non confirmée. Cumul conservé. Consulter [les anomalies](data/anomalies.jsonl)." if warns else
              "Aucune disparition non confirmée lors du dernier contrôle." if health and health.get("at") else "Contrôle des manifestes en attente d’un premier relevé.")
     star_days = {}
     for row in rows:
@@ -142,11 +161,11 @@ Dernier relevé statistique : {stamp} (Paris).
 
 {alert}
 
-[Contrôles GitHub Actions]({STATS}/actions) · [Rapport de santé](data/sante.json) · [Historique des anomalies](data/anomalies.jsonl) · [Maintenance](MAINTENANCE.md)
+[Dernier audit et candidatures]({STATS}/actions/workflows/audit.yml) · [Contrôles GitHub Actions]({STATS}/actions) · [Rapport de santé](data/sante.json) · [Historique des anomalies](data/anomalies.jsonl) · [Maintenance](MAINTENANCE.md)
 """)
     save("README.md", f"""# Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.1.2** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.3.0** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
 
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
@@ -186,7 +205,7 @@ Les fenêtres se terminent au dernier relevé et couvrent seulement l’historiq
 
 Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours comprennent la journée en cours et les 29 précédentes, dans la limite de l’historique disponible.
 
-[Export journalier](data/jours.csv) · [Export mensuel](data/mois.csv) · [Cumuls](data/cumuls.csv) · [Relevés GitHub](data/releves.jsonl)
+[Rapports mensuels par module et par jeu](rapports/) · [Export journalier](data/jours.csv) · [Export mensuel](data/mois.csv) · [Cumuls](data/cumuls.csv) · [Relevés GitHub](data/releves.jsonl)
 
 ## Étoiles GitHub
 

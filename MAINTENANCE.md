@@ -1,4 +1,4 @@
-# Maintenance de Github-Stats-Bubu — v1.1.2
+# Maintenance de Github-Stats-Bubu — v1.3.0
 
 Le [tableau de bord](README.md) contient exclusivement des statistiques et leurs sources. Ce dépôt n'est pas un module Foundry. Il ne distribue aucun module et ne touche pas aux fichiers de jeu. Aucun suivi des joueurs, aucune télémétrie.
 
@@ -11,7 +11,7 @@ Les tests automatisés emploient des données et un registre fictifs, indépenda
 - [Statistiques Bubu](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml) : relevé complet chaque jour à 21 h 37 UTC (22 h 37 en hiver, 23 h 37 en été à Paris). Tous les jours vers les minutes 07 et 37, un contrôle des identifiants des publications déclenche un relevé si une publication apparaît, change ou disparaît. Retards GitHub possibles. Un événement `repository_dispatch` de type `publication-bubu` peut déclencher un relevé immédiat si un futur processus de publication dispose des droits appropriés.
 - Pour rechercher immédiatement une variation : **Actions → Statistiques Bubu → Run workflow → main → manuel**.
 - Le relevé contrôle le petit manifeste stable, son identifiant, sa version, sa compatibilité déclarée et le lien ZIP exact. Le ZIP n'est pas téléchargé. Il reste nécessaire de tester une nouvelle version dans Foundry. Les téléchargements de manifestes sont exclus des statistiques.
-- Les erreurs entraînent un échec du workflow et une alerte dans les Issues. Une disparition non confirmée est journalisée sans diminuer le cumul. Les alertes ne sont pas fermées automatiquement : traiter puis fermer l'issue. Consulter Actions également si le relevé reste ancien.
+- Les erreurs entraînent un échec du workflow et une alerte dans les Issues. Une disparition non confirmée est journalisée sans diminuer le cumul. Une alerte de collecte ou d’audit créée par le robot se ferme après contrôle du rétablissement. Les incidents de nettoyage exigent une vérification humaine. Consulter Actions également si le relevé reste ancien.
 - Les badges SVG peuvent être mis en cache. Ne pas remplacer le journal `data/releves.jsonl`.
 
 ## Nettoyer une ancienne publication
@@ -19,9 +19,9 @@ Les tests automatisés emploient des données et un registre fictifs, indépenda
 Ne pas supprimer manuellement depuis Releases : utiliser le [workflow Nettoyage sécurisé Bubu](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/nettoyage.yml).
 
 1. Ouvrir Actions → Nettoyage sécurisé Bubu → Run workflow sur **main**.
-2. Choisir la clé du module dans [modules.json](modules.json) (`calendaria`, `dices`, `station` actuellement), le nombre de versions stables à conserver (2 par défaut), le mode **simulation**. Laisser la version vide pour lister les candidates.
+2. Choisir la clé du module dans [modules.json](modules.json) (`calendaria`, `dices`, `station` actuellement), le nombre de versions stables à conserver (2 ou 3), le mode **simulation**. Laisser la version vide pour lister les candidates.
 3. Attendre la réussite. Le résumé affiche le plan, les versions protégées, les candidates et les compteurs ; l'artefact du plan reste disponible 90 jours. Le checkpoint est déjà enregistré sur main.
-4. Si nécessaire, relancer en mode **supprimer** avec la version exacte, par exemple `v1.0.0`, et la confirmation exacte donnée par le plan, par exemple `SUPPRIMER Polaris-Dices-Bubu v1.0.0`. L'exemple ne constitue pas une version actuellement supprimable. Une seule publication par exécution.
+4. Si nécessaire, relancer en mode **supprimer** avec l’identifiant de la simulation réussie de moins de 24 h, la même rétention et la version exacte, par exemple `v1.0.0`, et la confirmation exacte donnée par le plan, par exemple `SUPPRIMER Polaris-Dices-Bubu v1.0.0`. L'exemple ne constitue pas une version actuellement supprimable. Une seule publication par exécution.
 5. Le traitement refait le checkpoint et refuse si la version est protégée, le compteur de la cible a évolué, le manifeste est incohérent, la sauvegarde date de plus de dix minutes ou la confirmation n'est pas exacte. Après tentative, le relevé contrôle le cumul. Le tag Git est conservé. Aucune suppression automatique planifiée.
 6. Si un traitement échoue, consulter le résumé ; vérifier l'état des publications et relancer un relevé manuel avant toute autre intervention. Ne jamais supprimer Latest.
 
@@ -62,3 +62,21 @@ Le README, les exports CSV, les graphiques et les badges sont générés automat
 ## Sauvegarde et restauration
 
 Le journal est append-only et les checkpoints avant nettoyage sont versionnés. Les fichiers d'une copie externe mensuelle doivent contenir au minimum le journal, les CSV, le registre et les rapports. Vérifier les SHA du journal, la date de chaque copie et le dernier cumul. Ne jamais restaurer une copie ancienne par écrasement du journal : comparer et réconcilier les dernières lignes. Les anciennes archives ne contiennent pas les ZIP des modules.
+
+## Contrôles de sécurité depuis la version 1.2.0
+
+- Dans **Settings → Rules → Rulesets**, importer [la règle de protection](config/protection-main.json), vérifier la cible main, les deux interdictions (suppression et réécriture forcée) et activer. L’audit lit les règles effectives. Il ne modifie aucun droit.
+- Les actions externes sont fixées à des commits. Après revue, mettre à jour ensemble les empreintes et les commentaires de version. Les tests et la sauvegarde ont accès en lecture au contenu. Le collecteur et le nettoyage publient les données et gèrent les alertes.
+- Déclarer la date d’expiration UTC du jeton dédié dans la variable Actions **POLARIS_CLEANUP_EXPIRES** au format AAAA-MM-JJ. L’audit prévient à sept jours. Cette date déclarative ne vérifie pas les droits réels. Avant renouvellement, vérifier les dépôts autorisés et la permission Contents, remplacer le secret et sa date puis révoquer l’ancien jeton. L’absence de date ou l’arrivée du jour indiqué bloque uniquement les retraits réels.
+- Le plan de simulation est conservé dans `plans/` si une cible existe. Le formulaire de suppression exige son numéro d’exécution. Le plan est lié au checkpoint, au dépôt, aux versions et aux identifiants. Tout changement du compteur cible, diminution d’un autre compteur, ZIP manquant sans justification ou changement d’inventaire impose de vérifier la situation. Le workflow conserve au moins deux versions. La commande locale reste une simulation.
+- Le fichier [integrite.json](data/integrite.json) conserve les tailles, empreintes SHA-256, identités des modules et cumuls. Vérifier avec `python3 -B integrite.py verifier`. Le collecteur vérifie avant écriture et ne renouvelle les empreintes qu’après validation des préfixes inchangés. Cette vérification suppose une référence Git de confiance. En cas d’écart, comparer le dernier commit sain et les copies hors dépôt avant toute intervention.
+- Le workflow **Vérification des sauvegardes et des accès** génère chaque jour une archive, la décompresse en répertoire temporaire, contrôle les checkpoints et les cumuls et reconstruit le tableau. L’artefact contient statistiques.zip et reste disponible 30 jours. Pour refaire le test depuis le commit de référence, utiliser `python3 -B integrite.py tester statistiques.zip`. La restauration réelle reste manuelle. L’archive ne contient aucun ZIP de module.
+
+## Supervision depuis la version 1.3.0
+
+- L’[audit GitHub](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/audit.yml) vérifie la fraîcheur des données (48 heures), les badges et les disparitions de ZIP, indépendamment du collecteur. Le résumé signale également les règles de protection manquantes et l’échéance déclarée du jeton.
+- Dans le résumé de l’audit et l’artefact **modules-a-valider**, consulter les candidatures. Seuls les dépôts publics de lbuisson sont examinés, hors forks, archives, dépôts désactivés et projets déjà suivis. La vérification couvre les publications stables, le manifeste Foundry et les métadonnées des ZIP. Après validation du jeu et du module, compléter manuellement le registre selon la procédure ci-dessus. Aucun projet n’est inscrit automatiquement.
+- Si aucun relevé complet ne couvre la dernière échéance de 21 h 37 UTC, le prochain contrôle périodique effectue un relevé de rattrapage horodaté à l’heure réelle. Un arrêt de plusieurs jours produit un seul relevé. Aucune valeur intermédiaire n’est inventée.
+- Le contrôle compare les trois badges de chaque module aux valeurs recalculées. Un fichier absent ou incohérent déclenche un avertissement et un relevé complet, même sans nouvelle publication. Les badges sont relus avant publication. Les caches externes ne sont pas contrôlés.
+- Les [rapports mensuels](rapports/) regroupent les hausses observées, les cumuls et les étoiles par module et par jeu. Les mois suivent l’heure de Paris. Le rapport en cours évolue avec les relevés. Seuls les mois observés sont affichés.
+- Seuls les tickets ouverts par github-actions[bot] et identifiés par la balise de leur contrôle sont gérés. En cas d’alerte de collecte, le prochain contrôle périodique force un relevé complet. La fermeture attend la vérification distante, l’intégrité du journal, les manifestes, les badges et l’absence de disparition inexpliquée sur tout l’historique. Une alerte d’audit attend un audit réussi. Les tickets manuels, les anciennes alertes non balisées et les incidents de nettoyage restent sous contrôle humain.

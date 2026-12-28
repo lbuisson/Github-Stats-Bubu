@@ -1,5 +1,17 @@
 # Historique
 
+## 1.3.0 — Autonomie et supervision renforcées
+
+- Détection des modules publics compatibles, avec validation humaine avant inscription.
+- Rattrapage des relevés manqués, contrôle et régénération des badges, rapports par mois, par jeu et par module.
+- Audit indépendant et clôture des alertes automatiques après rétablissement vérifié.
+
+## 1.2.0 — Sécurité et intégrité des données
+
+- Contrôle des empreintes, cumuls, checkpoints, retraits et identités. Sauvegarde avec essai de restauration isolé.
+- Actions épinglées, règle de protection importable, contrôle des règles et rappel d’expiration du jeton.
+- Simulation obligatoire avant retrait, vérification de tout l’inventaire et conservation minimale de deux versions.
+
 ## 1.1.2 — Vérification après nettoyage
 
 - Répéter uniquement les lectures lorsque GitHub affiche encore la publication retirée, avec six contrôles au maximum.
