@@ -2,7 +2,6 @@
 import argparse
 import hashlib
 import json
-import os
 from contextlib import chdir
 from datetime import datetime
 from pathlib import Path
@@ -65,7 +64,7 @@ def inspect(rows):
     for item in read_jsonl(ANOMALIES):
         require(ids.get(item["asset"], ())[:3] == (item["module"], item["release"], item["tag"]),
                 "Anomalie sans référence")
-    return daily[max(daily)]
+    return {k: daily[max(daily)][k] for k in rows[-1]["modules"]}
 
 
 def inventory():

@@ -78,3 +78,12 @@ class IntegrityTests(FixtureTestCase):
     def test_inventaire_change(self):
         with self.assertRaises(ValueError):
             securite.compare_inventory(self.plan, self.plan["protected"], [], "v1.0.0")
+
+    def test_ajout_module_avant_premier_releve(self):
+        with patch.dict(audit.MODULES, {"nouveau": ("Test", "Test", "Test", "#123456")}):
+            self.assertNotIn("nouveau", audit.verify()["totals"])
+
+    def test_retrait_sans_checkpoint(self):
+        audit.RETIREMENTS.write_text(json.dumps(dict(module="dices", run="12", at=self.row["at"])) + "\n")
+        with self.assertRaisesRegex(ValueError, "sans checkpoint"):
+            audit.verify(True)

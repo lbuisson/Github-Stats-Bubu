@@ -37,6 +37,16 @@ def audit():
                   sep="\n\n", file=out)
 
 
+def supervision():
+    from dashboard import badge_errors
+    rows = read_history()
+    age = datetime.now(timezone.utc) - datetime.fromisoformat(rows[-1]["at"])
+    require(timedelta(0) <= age <= timedelta(hours=48), "Relevé absent depuis 48 h ou horloge incorrecte")
+    errors = badge_errors(rows)
+    require(not errors, "Badges incohérents – " + ", ".join(errors))
+    require(not unresolved(rows), "Disparition de ZIP non confirmée")
+
+
 def unresolved(rows):
     # Une absence antérieure ne disparaît pas du contrôle au relevé suivant.
     history = {key: {} for key in MODULES}
@@ -99,4 +109,4 @@ def compare_inventory(p, protected, eligible, tag):
 
 if __name__ == "__main__":
     import sys
-    {"audit": audit, "simulation": record_simulation}[sys.argv[1]]()
+    {"audit": audit, "simulation": record_simulation, "supervision": supervision}[sys.argv[1]]()

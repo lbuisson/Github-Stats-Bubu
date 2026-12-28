@@ -10,4 +10,4 @@ Dernier relevé statistique : 28/12/2026 à 19 h 11 (Paris).
 
 Aucune disparition non confirmée lors du dernier contrôle.
 
-[Contrôles GitHub Actions](https://github.com/lbuisson/Github-Stats-Bubu/actions) · [Rapport de santé](data/sante.json) · [Historique des anomalies](data/anomalies.jsonl) · [Maintenance](MAINTENANCE.md)
+[Dernier audit et candidatures](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/audit.yml) · [Contrôles GitHub Actions](https://github.com/lbuisson/Github-Stats-Bubu/actions) · [Rapport de santé](data/sante.json) · [Historique des anomalies](data/anomalies.jsonl) · [Maintenance](MAINTENANCE.md)

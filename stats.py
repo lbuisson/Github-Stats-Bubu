@@ -1,4 +1,4 @@
-"""Relevés GitHub des trois modules publics. Python 3.11+, bibliothèque standard."""
+"""Relevés GitHub des modules publics. Python 3.11+, bibliothèque standard."""
 import json
 import os
 import re
@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.error import URLError
+from urllib.error import URLError, HTTPError
 from zoneinfo import ZoneInfo
 
 PARIS = ZoneInfo("Europe/Paris")
@@ -20,6 +20,11 @@ CENTRE = os.getenv("GITHUB_REPOSITORY", CENTRES[0])
 if CENTRE not in CENTRES:
     raise ValueError("Dépôt central inattendu")
 STATS = "https://github.com/" + CENTRE
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
 
 
 def load_registry():
@@ -35,6 +40,8 @@ def load_registry():
             raise ValueError("Registre invalide")
     if len({m["depot"].lower() for m in registry.values()}) != len(registry):
         raise ValueError("Dépôt en double")
+    require(len({m["id_foundry"] for m in registry.values()}) == len(registry),
+            "Identifiant Foundry en double")
     return registry
 
 
@@ -42,21 +49,23 @@ REGISTRY = load_registry()
 MODULES = {k: (m["nom"], m["depot"], m["prefixe_zip"], m["couleur"]) for k, m in REGISTRY.items()}
 
 
-
-def require(condition, reason):
-    if not condition:
-        raise ValueError(reason)
-
-
 def api(path):
+    return github("repos/lbuisson/" + path)
+
+
+def github(path):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "Github-Stats-Bubu"}
     if token := os.getenv("GH_TOKEN"):
         headers["Authorization"] = "Bearer " + token
-    req = Request("https://api.github.com/repos/lbuisson/" + path, headers=headers)
+    req = Request("https://api.github.com/" + path, headers=headers)
     for delay in [1, 4, None]:
         try:
             with urlopen(req, timeout=25) as response:
                 return json.load(response)
+        except HTTPError as exc:
+            if exc.code < 500 or delay is None:
+                raise
+            time.sleep(delay)
         except (URLError, TimeoutError):
             if delay is None:
                 raise
@@ -65,6 +74,10 @@ def api(path):
 
 def collect(key, get=api):
     label, repo, prefix, _ = MODULES[key]
+    return collect_repo(label, repo, prefix, get)
+
+
+def collect_repo(label, repo, prefix, get):
     meta = get(repo)
     require(meta["full_name"] == OWNER + "/" + repo and not meta["private"], "Dépôt inattendu")
     current = get(repo + "/releases/latest")
@@ -158,23 +171,45 @@ def append(modules, reason, run="", at=None):
     return rows
 
 
+def missed(last, now):
+    deadline = now.astimezone(timezone.utc).replace(hour=21, minute=37, second=0, microsecond=0)
+    if deadline > now:
+        deadline -= timedelta(days=1)
+    return datetime.fromisoformat(last) < deadline
+
+
 def run(mode=None):
-    from dashboard import render
+    from dashboard import render, badge_errors
     from supervision import check, persist, fingerprint
     reason = mode or os.getenv("MODE") or "quotidien"
     require(reason in ("quotidien", "manuel", "avant-nettoyage", "apres-nettoyage", "publication", "poll"), "Mode invalide")
-    previous = read_history()[-1]["modules"]
+    history = read_history()
+    previous = history[-1]["modules"]
     modules = {k: collect(k) for k in MODULES}
+    instant = datetime.now(timezone.utc)
+    now = instant.isoformat(timespec="microseconds")
+    errors = badge_errors(history)
+    if errors:
+        warning = "Badges à régénérer – " + ", ".join(errors)
+        print("::warning::" + warning)
+        if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(summary, "a") as out:
+                print(warning, file=out)
     if reason == "poll":
-        if fingerprint(modules) == fingerprint(previous):
+        if missed(history[-1]["at"], instant):
+            reason = "rattrapage"
+        elif fingerprint(modules) != fingerprint(previous):
+            reason = "publication"
+        elif errors or os.getenv("RECOVERY") == "true":
+            reason = "controle"
+        else:
             print("Aucun changement de publication (aucun nouveau relevé).")
             return False
-        reason = "publication"
-    now = datetime.now(timezone.utc).isoformat(timespec="microseconds")
     report = check(modules, previous, now)
     rows = append(modules, reason, os.getenv("GITHUB_RUN_ID", ""), at=now)
     warning = persist(report)
     render(rows)
+    require(not badge_errors(rows), "Badges incohérents après génération")
     if warning:
         print("::warning::Disparition non confirmée d’un ZIP ; historique préservé.")
     if reason == "avant-nettoyage":
