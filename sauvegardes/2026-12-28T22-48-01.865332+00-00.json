@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-28T22:48:01.865332+00:00",
+  "reason": "avant-nettoyage",
+  "run": "52402256795",
+  "modules": {
+    "calendaria": {
+      "latest": "v3.4.0",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v3.4.0",
+          "release": 501520759,
+          "asset": 961080731,
+          "zip": "polaris-calendaria-3.4.0.zip",
+          "count": 2
+        },
+        {
+          "tag": "v3.3.0",
+          "release": 501316494,
+          "asset": 960246692,
+          "zip": "polaris-calendaria-3.3.0.zip",
+          "count": 2
+        },
+        {
+          "tag": "v3.2.0",
+          "release": 501309505,
+          "asset": 960219046,
+          "zip": "polaris-calendaria-3.2.0.zip",
+          "count": 2
+        },
+        {
+          "tag": "v3.1.0",
+          "release": 501304526,
+          "asset": 960199966,
+          "zip": "polaris-calendaria-3.1.0.zip",
+          "count": 2
+        },
+        {
+          "tag": "v3.0.0",
+          "release": 499904011,
+          "asset": 953925704,
+          "zip": "polaris-calendaria-3.0.0.zip",
+          "count": 2
+        },
+        {
+          "tag": "v2.3.1",
+          "release": 499776372,
+          "asset": 953321261,
+          "zip": "polaris-calendaria-2.3.1.zip",
+          "count": 4
+        }
+      ]
+    },
+    "dices": {
+      "latest": "v1.2.2",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v1.2.2",
+          "release": 499893511,
+          "asset": 953876586,
+          "zip": "Polaris-Dices-Bubu-1.2.2.zip",
+          "count": 1
+        },
+        {
+          "tag": "v1.2.1",
+          "release": 499844956,
+          "asset": 953646272,
+          "zip": "Polaris-Dices-Bubu-1.2.1.zip",
+          "count": 2
+        }
+      ]
+    },
+    "station": {
+      "latest": "v1.2.2",
+      "stars": 0,
+      "live": [
+        {
+          "tag": "v1.2.2",
+          "release": 501547868,
+          "asset": 961191450,
+          "zip": "Polaris-Station-Abyssale-Bubu-1.2.2.zip",
+          "count": 0
+        },
+        {
+          "tag": "v1.2.1",
+          "release": 500094942,
+          "asset": 954889280,
+          "zip": "Polaris-Station-Abyssale-Bubu-1.2.1.zip",
+          "count": 1
+        },
+        {
+          "tag": "v1.2.0",
+          "release": 500087633,
+          "asset": 954855153,
+          "zip": "Polaris-Station-Abyssale-Bubu-1.2.0.zip",
+          "count": 1
+        }
+      ]
+    }
+  }
+}
