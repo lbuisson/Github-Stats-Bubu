@@ -1,10 +1,10 @@
 # Supervision des développements de Bubu
 
-Dernier relevé statistique : 30/12/2026 à 11 h 52 (Paris).
+Dernier relevé statistique : 30/12/2026 à 11 h 58 (Paris).
 
 | Module | Manifeste + ZIP (métadonnées) | Version vérifiée |
 |---|---|---|
-| Polaris-Calendaria-Bubu | OK | v3.7.0 |
+| Polaris-Calendaria-Bubu | OK | v3.7.1 |
 | Polaris-Dices-Bubu | OK | v1.4.2 |
 | Polaris-Station-Bubu | OK | v1.2.3 |
 
