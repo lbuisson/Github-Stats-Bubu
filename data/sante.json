@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T11:48:16.721167+00:00",
+  "at": "2026-12-30T12:42:16.373323+00:00",
   "modules": {
     "calendaria": {
       "etat": "OK",
@@ -14,10 +14,10 @@
     },
     "dices": {
       "etat": "OK",
-      "version": "v1.6.0",
-      "asset": 971364332,
+      "version": "v1.6.1",
+      "asset": 971628870,
       "manifest": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/download/v1.6.0/Polaris-Dices-Bubu-1.6.0.zip",
+      "download": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/download/v1.6.1/Polaris-Dices-Bubu-1.6.1.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14.371",
@@ -26,10 +26,10 @@
     },
     "station": {
       "etat": "OK",
-      "version": "v1.2.3",
-      "asset": 961691676,
+      "version": "v1.2.4",
+      "asset": 971363889,
       "manifest": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/download/v1.2.3/Polaris-Station-Abyssale-Bubu-1.2.3.zip",
+      "download": "https://github.com/lbuisson/Polaris-Station-Bubu/releases/download/v1.2.4/Polaris-Station-Abyssale-Bubu-1.2.4.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14.371",
