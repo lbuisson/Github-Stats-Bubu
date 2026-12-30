@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T20:19:29.169706+00:00",
+  "at": "2026-12-30T20:23:59.859513+00:00",
   "modules": {
     "calendaria": {
       "etat": "OK",
@@ -14,10 +14,10 @@
     },
     "dices": {
       "etat": "OK",
-      "version": "v1.6.1",
-      "asset": 971628870,
+      "version": "v1.6.2",
+      "asset": 973887584,
       "manifest": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/latest/download/module.json",
-      "download": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/download/v1.6.1/Polaris-Dices-Bubu-1.6.1.zip",
+      "download": "https://github.com/lbuisson/Polaris-Dices-Bubu/releases/download/v1.6.2/Polaris-Dices-Bubu-1.6.2.zip",
       "compatibility": {
         "minimum": "14",
         "verified": "14.371",
