@@ -1,6 +1,6 @@
 # Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.3.0** · Relevé du 31/12/2026 à 12 h 00 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.3.0** · Relevé du 31/12/2026 à 14 h 15 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
 
 [Présentation](#présentation-rapide) · [Installation](#installation-et-mise-à-jour) · [Manuel](#manuel-utilisateur) · [Journal](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -28,7 +28,7 @@ Consultez cette page sans installation. La date en tête indique le dernier rele
 | Jeu | Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles |
 |---|---|---|---:|---:|---:|---:|
 | Polaris | [Polaris-Calendaria-Bubu](https://github.com/lbuisson/Polaris-Calendaria-Bubu) | v3.8.2 | **58** | 3 | 57 | 0 |
-| Polaris | [Polaris-Dices-Bubu](https://github.com/lbuisson/Polaris-Dices-Bubu) | v1.6.2 | **28** | 2 | 23 | 0 |
+| Polaris | [Polaris-Dices-Bubu](https://github.com/lbuisson/Polaris-Dices-Bubu) | v1.7.0 | **28** | 0 | 23 | 0 |
 | Polaris | [Polaris-Station-Bubu](https://github.com/lbuisson/Polaris-Station-Bubu) | v1.2.4 | **13** | 2 | 9 | 0 |
 
 Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mises à jour et les essais. Une même personne peut télécharger plusieurs fois. Aucun suivi des joueurs dans Foundry.
@@ -116,7 +116,8 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 | Polaris-Calendaria-Bubu | v2.2.0 | 2 | Archivée |
 | Polaris-Calendaria-Bubu | v2.3.0 | 5 | Archivée |
 | Polaris-Calendaria-Bubu | v2.0.1 | 3 | Archivée |
-| Polaris-Dices-Bubu | v1.6.2 | 2 | Actuelle |
+| Polaris-Dices-Bubu | v1.7.0 | 0 | Actuelle |
+| Polaris-Dices-Bubu | v1.6.2 | 2 | Disponible |
 | Polaris-Dices-Bubu | v1.6.1 | 4 | Disponible |
 | Polaris-Dices-Bubu | v1.6.0 | 2 | Disponible |
 | Polaris-Dices-Bubu | v1.5.0 | 1 | Archivée |
