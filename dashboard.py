@@ -167,9 +167,28 @@ Dernier relevé statistique : {stamp} (Paris).
 
 **Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.3.0** · Relevé du {stamp} (Paris) · [État des relevés]({STATS}/actions/workflows/stats.yml)
 
+[Présentation](#présentation-rapide) · [Installation](#installation-et-mise-à-jour) · [Manuel](#manuel-utilisateur) · [Journal](#journal-des-modifications) · [Crédits](#crédits)
+
+## Présentation rapide
+
+Combien de ZIP ont été téléchargés depuis le début du suivi ? Le graphique donne le cumul par module et son évolution. Le [classement](#classement-des-modules) distingue la version actuelle des précédentes.
+
 ![Classement des téléchargements par module et évolution du total](visuels/classement.svg)
 
-## Classement des modules
+*Le graphique et les tableaux sont produits à partir du même relevé GitHub.*
+
+## Installation et mise à jour
+
+Consultez cette page sans installation. La date en tête indique le dernier relevé, en heure de Paris. Si un badge semble en retard, comparez le tableau à [l’historique des relevés](data/releves.jsonl) avant de signaler un écart.
+
+## Manuel utilisateur
+
+- **Comparer deux modules** — utilisez la même colonne. « ZIP cumulés » additionne les versions suivies. « ZIP de cette version » concerne la seule version affichée.
+- **Mesurer une évolution** — consultez les [nouveaux téléchargements](#nouveaux-téléchargements). Les fenêtres se chevauchent. Ne les additionnez pas.
+- **Retrouver une ancienne version** — cherchez son numéro dans [l’historique](#historique-par-version). Une ligne archivée reste dans le cumul.
+- **Vérifier un écart** — comparez le [premier relevé](#début-du-suivi-par-module) aux exports. Par exemple, 10 ZIP au départ puis 13 au relevé suivant donnent 3 nouveaux téléchargements. Pour un relevé manquant, consultez la [supervision](SUPERVISION.md) et les [incidents](https://github.com/lbuisson/Github-Stats-Bubu/issues).
+
+### Classement des modules
 
 | Jeu | Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles |
 |---|---|---|---:|---:|---:|---:|
@@ -181,13 +200,13 @@ Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mi
 
 **Total des ZIP suivis : {sum(totals.values())}** · **{len(order)} modules** · **{len(games)} jeu{"" if len(games)==1 else "x"}**
 
-## Statistiques par jeu
+### Statistiques par jeu
 
 | Jeu | Modules | ZIP cumulés | 30 jours | Étoiles |
 |---|---:|---:|---:|---:|
 {game_rows}
 
-## Nouveaux téléchargements
+### Nouveaux téléchargements
 
 | Module | 7 jours | 30 jours | 90 jours | 365 jours |
 |---|---:|---:|---:|---:|
@@ -195,11 +214,11 @@ Les compteurs mesurent les téléchargements des ZIP officiels, y compris les mi
 
 Les fenêtres se terminent au dernier relevé et couvrent seulement l’historique disponible.
 
-### Par jour
+#### Par jour
 
 {table(changes, 7)}
 
-### Par mois
+#### Par mois
 
 {table(monthly, 12)}
 
@@ -207,7 +226,7 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 
 [Rapports mensuels par module et par jeu](rapports/) · [Export journalier](data/jours.csv) · [Export mensuel](data/mois.csv) · [Cumuls](data/cumuls.csv) · [Relevés GitHub](data/releves.jsonl)
 
-## Étoiles GitHub
+### Étoiles GitHub
 
 | Module | Étoiles | Variation depuis le début du suivi |
 |---|---:|---:|
@@ -215,17 +234,23 @@ Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours c
 
 [Historique journalier des étoiles](data/etoiles.csv)
 
-## Début du suivi par module
+### Début du suivi par module
 
 | Module | Premier relevé | ZIP déjà observés au départ |
 |---|---|---:|
 {chr(10).join(f"| {MODULES[k][0]} | {next(r['at'] for r in rows if k in r['modules'])[:10]} | {sum(z['count'] for z in next(r['modules'][k] for r in rows if k in r['modules'])['live'])} |" for k in order)}
 
-## Historique par version
+### Historique par version
 
 | Module | Version | ZIP cumulés | Publication |
 |---|---|---:|---|
 {chr(10).join(versions)}
+
+## Journal des modifications
+
+La version 1.3.0 ajoute les rapports mensuels, le rattrapage des relevés manqués et le contrôle des badges. Retrouvez [l’historique du tableau de bord](CHANGELOG.md) et la [méthode de collecte](MAINTENANCE.md).
+
+## Crédits
 
 ---
 Laurent BUISSON « bubu » · Données GitHub, sans télémétrie Foundry VTT.
