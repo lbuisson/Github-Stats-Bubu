@@ -1,6 +1,6 @@
 # Github-Stats-Bubu
 
-**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.3.0** · Relevé du 31/12/2026 à 23 h 50 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
+**Statistiques et suivi des développements de Laurent BUISSON « bubu » · v1.3.0** · Relevé du 01/01/2027 à 03 h 05 (Paris) · [État des relevés](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/stats.yml)
 
 [Présentation](#présentation-rapide) · [Installation](#installation-et-mise-à-jour) · [Manuel](#manuel-utilisateur) · [Journal](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -58,6 +58,7 @@ Les fenêtres se terminent au dernier relevé et couvrent seulement l’historiq
 
 | Période | Polaris-Calendaria-Bubu | Polaris-Dices-Bubu | Polaris-Station-Bubu | Total |
 |---|---:|---:|---:|---:|
+| 2027-01-01 | 0 | 0 | 0 | **0** |
 | 2026-12-31 | 8 | 6 | 0 | **14** |
 | 2026-12-30 | 15 | 10 | 3 | **28** |
 | 2026-12-29 | 11 | 5 | 2 | **18** |
@@ -68,6 +69,7 @@ Les fenêtres se terminent au dernier relevé et couvrent seulement l’historiq
 
 | Période | Polaris-Calendaria-Bubu | Polaris-Dices-Bubu | Polaris-Station-Bubu | Total |
 |---|---:|---:|---:|---:|
+| 2027-01 | 0 | 0 | 0 | **0** |
 | 2026-12 | 59 | 26 | 9 | **94** |
 
 Les écarts sont rattachés au jour du relevé en heure de Paris. Les 30 jours comprennent la journée en cours et les 29 précédentes, dans la limite de l’historique disponible.

@@ -1,6 +1,6 @@
 # Supervision des développements de Bubu
 
-Dernier relevé statistique : 31/12/2026 à 23 h 50 (Paris).
+Dernier relevé statistique : 01/01/2027 à 03 h 05 (Paris).
 
 | Module | Manifeste + ZIP (métadonnées) | Version vérifiée |
 |---|---|---|
