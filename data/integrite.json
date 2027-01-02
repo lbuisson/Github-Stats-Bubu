@@ -1,13 +1,13 @@
 {
-  "at": "2027-01-02T12:59:09.083805+00:00",
+  "at": "2027-01-02T13:03:50.217556+00:00",
   "files": {
     "data/anomalies.jsonl": [
       0,
       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     ],
     "data/releves.jsonl": [
-      235991,
-      "046492079a228ac97648e01f928272b127709e5abeb36e745d54316f86779150"
+      238474,
+      "0428da765e6edddc0b6aa3d5aed20b5038ab6aceffdd5a4057dfc2891c41b553"
     ],
     "data/retraits.jsonl": [
       3894,
@@ -464,7 +464,7 @@
       "polaris-voyages-bubu"
     ]
   },
-  "rows": 164,
+  "rows": 165,
   "totals": {
     "calendaria": 64,
     "dices": 31,
