@@ -3,7 +3,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
-from stats import MODULES, REGISTRY, WEB, require
+from stats import MODULES, REGISTRY, WEB, OWNER, require
 
 IDS = {k: m["id_foundry"] for k, m in REGISTRY.items()}
 HEALTH = Path("data/sante.json")
@@ -36,12 +36,18 @@ def validate_manifest(key, snapshot, fetch=fetch_manifest):
     expected = WEB + repo + "/releases/download/" + current["tag"] + "/" + current["zip"]
     m = fetch(stable)
     require(m["id"] == IDS[key], f"{key}: identifiant du module modifié")
-    require(m["manifest"] == stable and m["download"] == expected
+    # Certains modules distribuent aussi leur manifeste depuis la branche principale.
+    if m["manifest"] != stable:
+        main = f"https://raw.githubusercontent.com/{OWNER}/{repo}/main/module.json"
+        require(REGISTRY[key].get("manifeste_main") is True and m["manifest"] == main,
+                f"{key}: adresse de manifeste imprévue")
+        require(fetch(main) == m, f"{key}: manifestes de main et de la publication différents")
+    require(m["download"] == expected
             and m["version"] == current["tag"].lstrip("v"), f"{key}: manifeste incohérent")
     require(isinstance(m.get("compatibility"), dict) and m["compatibility"].get("minimum"),
             f"{key}: compatibilité manquante")
     return {"etat": "OK", "version": current["tag"], "asset": current["asset"],
-            "manifest": stable, "download": expected, "compatibility": m["compatibility"]}
+            "manifest": m["manifest"], "download": expected, "compatibility": m["compatibility"]}
 
 
 def fingerprint(modules):

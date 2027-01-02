@@ -31,6 +31,31 @@ class SupervisionTests(FixtureTestCase):
         self.assertEqual(validate_manifest(self.key, self.snap, fetch)["etat"], "OK")
         fetch.assert_called_once_with(self.stable)
 
+    def test_manifeste_main_verifie_les_deux_sources(self):
+        main = f"https://raw.githubusercontent.com/lbuisson/{self.repo}/main/module.json"
+        self.manifest["manifest"] = main
+        fetch = Mock(return_value=self.manifest)
+        with self.assertRaises(ValueError):
+            validate_manifest(self.key, self.snap, fetch)
+        fetch.assert_called_once_with(self.stable)
+        REGISTRY[self.key]["manifeste_main"] = True
+        fetch.reset_mock()
+        self.assertEqual(validate_manifest(self.key, self.snap, fetch)["manifest"], main)
+        self.assertEqual([c.args[0] for c in fetch.call_args_list], [self.stable, main])
+        fetch.side_effect = [self.manifest, dict(self.manifest, version="0.0.1")]
+        with self.assertRaisesRegex(ValueError, "différents"):
+            validate_manifest(self.key, self.snap, fetch)
+
+    def test_manifeste_main_refuse_autre_depot_ou_branche(self):
+        REGISTRY[self.key]["manifeste_main"] = True
+        for path in ("Autre/main", self.repo + "/dev"):
+            with self.subTest(path=path):
+                self.manifest["manifest"] = f"https://raw.githubusercontent.com/lbuisson/{path}/module.json"
+                fetch = Mock(return_value=self.manifest)
+                with self.assertRaises(ValueError):
+                    validate_manifest(self.key, self.snap, fetch)
+                fetch.assert_called_once_with(self.stable)
+
     def test_manifest_zip_invalide(self):
         self.manifest["download"] = "https://example.com/archive.zip"
         with self.assertRaises(ValueError):

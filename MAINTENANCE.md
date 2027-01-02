@@ -19,7 +19,7 @@ Les tests automatisés emploient des données et un registre fictifs, indépenda
 Ne pas supprimer manuellement depuis Releases : utiliser le [workflow Nettoyage sécurisé Bubu](https://github.com/lbuisson/Github-Stats-Bubu/actions/workflows/nettoyage.yml).
 
 1. Ouvrir Actions → Nettoyage sécurisé Bubu → Run workflow sur **main**.
-2. Choisir la clé du module dans [modules.json](modules.json) (`calendaria`, `dices`, `station` actuellement), le nombre de versions stables à conserver (2 ou 3), le mode **simulation**. Laisser la version vide pour lister les candidates.
+2. Choisir la clé du module dans [modules.json](modules.json) (`calendaria`, `dices`, `station`, `voyages` actuellement), le nombre de versions stables à conserver (2 ou 3), le mode **simulation**. Laisser la version vide pour lister les candidates.
 3. Attendre la réussite. Le résumé affiche le plan, les versions protégées, les candidates et les compteurs ; l'artefact du plan reste disponible 90 jours. Le checkpoint est déjà enregistré sur main.
 4. Si nécessaire, relancer en mode **supprimer** avec l’identifiant de la simulation réussie de moins de 24 h, la même rétention et la version exacte, par exemple `v1.0.0`, et la confirmation exacte donnée par le plan, par exemple `SUPPRIMER Polaris-Dices-Bubu v1.0.0`. L'exemple ne constitue pas une version actuellement supprimable. Une seule publication par exécution.
 5. Le traitement refait le checkpoint et refuse si la version est protégée, le compteur de la cible a évolué, le manifeste est incohérent, la sauvegarde date de plus de dix minutes ou la confirmation n'est pas exacte. Après tentative, le relevé contrôle le cumul. Le tag Git est conservé. Aucune suppression automatique planifiée.
@@ -56,6 +56,8 @@ Après publication de la première version stable (ZIP officiel et manifeste sta
 ```
 
 Les dépôts sont publics et appartiennent à lbuisson. Versions stables sous forme vX.Y.Z (ou X.Y.Z), ZIP `prefixe_zip-X.Y.Z.zip`, manifeste `module.json` dont le lien stable est `/releases/latest/download/module.json`. Le premier relevé d'un nouveau module établit **son propre point de départ**, sans faux téléchargement dans les périodes. Ne pas supprimer ni renommer une clé déjà suivie. Un module sans publication stable n'est pas encore intégré au registre. Adapter le collecteur avant d'intégrer un autre format de publication ou un projet non Foundry.
+
+Pour Voyages, le registre active `"manifeste_main": true`. Le collecteur lit toujours le manifeste de la dernière publication stable. Si celui-ci indique l’adresse `https://raw.githubusercontent.com/lbuisson/Polaris-Voyages-Bubu/main/module.json`, il vérifie aussi que les deux manifestes JSON sont identiques. Toute divergence bloque le relevé. Lors d’une mise à jour, publier le même manifeste dans les deux emplacements.
 
 Le README, les exports CSV, les graphiques et les badges sont générés automatiquement. Pour modifier ce README statistique, éditer `dashboard.py`, pas le fichier généré. Les liens directs d'installation n'y sont pas affichés. Pour intégrer les badges dans un README de module, utiliser `https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/CLE-total.svg`, `CLE-version.svg` et `CLE-30j.svg`, avec un lien vers le tableau de bord.
 
