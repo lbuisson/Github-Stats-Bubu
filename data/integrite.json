@@ -1,13 +1,13 @@
 {
-  "at": "2027-01-02T12:34:37.771573+00:00",
+  "at": "2027-01-02T12:59:09.083805+00:00",
   "files": {
     "data/anomalies.jsonl": [
       0,
       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     ],
     "data/releves.jsonl": [
-      233508,
-      "5cdae73a9bbe275ac25429144b894eb3a8e49ee33800a9e94c64a5c517cf2b58"
+      235991,
+      "046492079a228ac97648e01f928272b127709e5abeb36e745d54316f86779150"
     ],
     "data/retraits.jsonl": [
       3894,
@@ -457,12 +457,18 @@
       "Polaris-Station-Bubu",
       "Polaris-Station-Abyssale-Bubu",
       "polaris-station"
+    ],
+    "voyages": [
+      "Polaris-Voyages-Bubu",
+      "Polaris-Voyages-Bubu",
+      "polaris-voyages-bubu"
     ]
   },
-  "rows": 163,
+  "rows": 164,
   "totals": {
-    "calendaria": 63,
+    "calendaria": 64,
     "dices": 31,
-    "station": 17
+    "station": 18,
+    "voyages": 6
   }
 }

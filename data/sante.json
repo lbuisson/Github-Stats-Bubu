@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T12:34:37.771573+00:00",
+  "at": "2027-01-02T12:59:09.083805+00:00",
   "modules": {
     "calendaria": {
       "etat": "OK",
@@ -33,6 +33,18 @@
       "compatibility": {
         "minimum": "14",
         "verified": "14.371",
+        "maximum": "14"
+      }
+    },
+    "voyages": {
+      "etat": "OK",
+      "version": "v0.9.8",
+      "asset": 989612116,
+      "manifest": "https://raw.githubusercontent.com/lbuisson/Polaris-Voyages-Bubu/main/module.json",
+      "download": "https://github.com/lbuisson/Polaris-Voyages-Bubu/releases/download/v0.9.8/Polaris-Voyages-Bubu-0.9.8.zip",
+      "compatibility": {
+        "minimum": "14",
+        "verified": "14",
         "maximum": "14"
       }
     }
