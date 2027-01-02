@@ -188,6 +188,10 @@ Consultez cette page sans installation. La date en tête indique le dernier rele
 - **Retrouver une ancienne version** — cherchez son numéro dans [l’historique](#historique-par-version). Une ligne archivée reste dans le cumul.
 - **Vérifier un écart** — comparez le [premier relevé](#début-du-suivi-par-module) aux exports. Par exemple, 10 ZIP au départ puis 13 au relevé suivant donnent 3 nouveaux téléchargements. Pour un relevé manquant, consultez la [supervision](SUPERVISION.md) et les [incidents](https://github.com/lbuisson/Github-Stats-Bubu/issues).
 
+**Après une mise à jour**, la colonne « ZIP de cette version » peut afficher zéro alors que le cumul reste élevé. Retrouvez le numéro précédent dans [Historique par version](#historique-par-version). Pour connaître les téléchargements de toutes les versions sur une période, utilisez plutôt les [exports par jour](data/jours.csv) ou [par mois](data/mois.csv).
+
+**Un projet manque au classement ?** Vérifiez d’abord la [liste des modules suivis](SUPERVISION.md). La publication d’un dépôt public ne suffit pas à faire apparaître un compteur.
+
 ### Classement des modules
 
 | Jeu | Module | Version | ZIP cumulés | ZIP de cette version | 30 jours | Étoiles |
