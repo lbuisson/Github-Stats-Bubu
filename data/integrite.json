@@ -1,13 +1,13 @@
 {
-  "at": "2027-01-01T19:55:36.160281+00:00",
+  "at": "2027-01-02T00:34:45.796571+00:00",
   "files": {
     "data/anomalies.jsonl": [
       0,
       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     ],
     "data/releves.jsonl": [
-      222932,
-      "561a2b9644d482285cf0b70a1a5397f83bd9e9055438a55bd751c6e8a80d36a9"
+      225067,
+      "9394b7c8e84eb0156d6f1f0ba2c241db6e9079efe6f50ffcfddc158e53a265a6"
     ],
     "data/retraits.jsonl": [
       3750,
@@ -447,10 +447,10 @@
       "polaris-station"
     ]
   },
-  "rows": 158,
+  "rows": 159,
   "totals": {
     "calendaria": 62,
     "dices": 31,
-    "station": 16
+    "station": 17
   }
 }
